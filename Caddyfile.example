@@ -1,0 +1,18 @@
+# Example Caddy configuration. Address in the browser: https://sign-host/direct-signer/
+
+:443 {
+    tls /certs/sign-host.crt /certs/sign-host.key
+
+    header {
+        Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        X-Content-Type-Options nosniff
+    }
+
+    # The prefix is NOT stripped: the application handles it (PathBase=/direct-signer).
+    redir /direct-signer /direct-signer/ permanent
+    handle /direct-signer/* {
+        reverse_proxy ss-direct-signer:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+}

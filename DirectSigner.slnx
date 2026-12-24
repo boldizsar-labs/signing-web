@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DirectSigner.Web/DirectSigner.Web.csproj" />
+    <Project Path="src/SignService.Client/SignService.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DirectSigner.Tests/DirectSigner.Tests.csproj" />
+  </Folder>
+</Solution>

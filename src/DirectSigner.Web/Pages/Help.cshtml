@@ -1,0 +1,54 @@
+@page
+@model DirectSigner.Web.Pages.HelpModel
+@{
+    ViewData["Title"] = L["Súgó és helyi aláíró beállítása"];
+    ViewData["ActiveNav"] = "Help";
+}
+
+<h1 class="ds-page-title">@L["Súgó / Helyi aláíró program beállítása"]</h1>
+<p class="ds-page-subtitle">@L["A személyes minősített aláíráshoz szükséges egyszeri lépések a saját számítógépén."]</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="ds-alert ds-alert-danger">@Model.ErrorMessage</div>
+}
+
+<div class="ds-section" style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft);">
+    <h2 style="margin-top: 0; font-size: 1.05rem;">@L["1. Telepítési lépések"]</h2>
+    <ol style="margin-bottom: 14px; padding-left: 20px;">
+        <li>@L["Telepítse az aláíróeszköz meghajtóprogramját (kártyaolvasó middleware vagy"] <strong>e-Szignó Cert Manager</strong> @L["mTKSZ esetén)."]</li>
+        <li>@L["Telepítse a helyi aláíró programot (rendszergazdai jog nélkül regisztrálja a"] <code>sign-client://</code> @L["hivatkozást)."]</li>
+        <li>@L["Győződjön meg róla, hogy a rendszergazda rögzítette az Ön felhasználói fiókjához a tanúsítvány-azonosítót."]</li>
+    </ol>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Settings.LocalSignerDownloadUrl))
+    {
+        <a href="@Model.Settings.LocalSignerDownloadUrl" class="ds-btn ds-btn-secondary" target="_blank" rel="noopener noreferrer">
+            @L["Helyi aláíró program letöltése"]
+        </a>
+    }
+    else
+    {
+        <p class="ds-file-meta">@L["A telepítő letöltési hivatkozása még nincs beállítva az Admin felületen."]</p>
+    }
+</div>
+
+<div class="ds-section" style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+    <h2 style="margin-top: 0; font-size: 1.05rem;">@L["2. Kapcsolat és aláírás próbája"]</h2>
+    @if (Model.CanPersonalSign)
+    {
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+            @L["Rögzített várt aláíró azonosító:"] <code>@Model.ExpectedSigner</code><br />
+            @L["A „Próba” egy apró teszt PDF-fel elindítja a helyi aláírót. A próba eredménye nem kerül az Előzményekbe, és azonnal törlődik."]
+        </p>
+        <form method="post" asp-page-handler="TestSign">
+            <button type="submit" class="ds-btn ds-btn-primary">@L["Próba indítása"]</button>
+        </form>
+    }
+    else
+    {
+        <div class="ds-alert ds-alert-warning" style="margin-bottom: 0;">
+            @L["Az Ön fiókjához jelenleg nincs engedélyezve a személyes aláírás vagy hiányzik a tanúsítvány-azonosító. Forduljon a rendszergazdához."]
+        </div>
+    }
+</div>

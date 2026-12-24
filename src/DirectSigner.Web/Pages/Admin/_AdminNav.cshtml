@@ -1,0 +1,9 @@
+@{
+    string tab = ViewData["AdminTab"] as string ?? "";
+}
+<div class="ds-admin-tabs">
+    <a asp-page="/Admin/Users" class="ds-nav-link @(tab == "Users" ? "active" : "")">@L["Felhasználók"]</a>
+    <a asp-page="/Admin/Stamps" class="ds-nav-link @(tab == "Stamps" ? "active" : "")">@L["Bélyegzők"]</a>
+    <a asp-page="/Admin/Settings" class="ds-nav-link @(tab == "Settings" ? "active" : "")">@L["Beállítások"]</a>
+    <a asp-page="/Admin/Audit" class="ds-nav-link @(tab == "Audit" ? "active" : "")">@L["Auditnapló"]</a>
+</div>

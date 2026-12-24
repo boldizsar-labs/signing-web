@@ -1,0 +1,74 @@
+@page
+@model DirectSigner.Web.Pages.Admin.StampsModel
+@{
+    ViewData["Title"] = L["Admin – Bélyegzők"];
+    ViewData["ActiveNav"] = "Admin";
+    ViewData["AdminTab"] = "Stamps";
+}
+
+<h1 class="ds-page-title">@L["Adminisztráció"]</h1>
+<partial name="_AdminNav" />
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+    <p class="ds-page-subtitle" style="margin: 0;">@L["A sign-service szolgáltatásból beolvasott elektronikus bélyegzők és megjelenített nevük."]</p>
+    <form method="post" asp-page-handler="Refresh">
+        <button type="submit" class="ds-btn ds-btn-secondary ds-btn-sm">@L["Lista frissítése"]</button>
+    </form>
+</div>
+
+@if (!Model.Catalog.ServiceReachable)
+{
+    <div class="ds-alert ds-alert-danger">@(Model.Catalog.ErrorMessage ?? L["A sign-service nem érhető el."])</div>
+}
+else if (Model.Catalog.Stamps.Count == 0)
+{
+    <div class="ds-alert ds-alert-info">@L["Nem található szerveroldali bélyegzőkulcs a sign-service-ben."]</div>
+}
+else
+{
+    <form method="post" asp-page-handler="Save">
+        <table class="ds-table" style="margin-bottom: 16px;">
+            <thead>
+                <tr>
+                    <th>@L["Kulcsnév / Típus"]</th>
+                    <th>@L["Megjelenített név"]</th>
+                    <th>@L["Tanúsítvány (commonName / szervezet)"]</th>
+                    <th>@L["Lejárat"]</th>
+                    <th>@L["Elrejtve"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Catalog.Stamps.Count; i++)
+                {
+                    var s = Model.Catalog.Stamps[i];
+                    string badgeCls = s.IsExpired ? "ds-badge-red" : (s.IsExpiringSoon ? "ds-badge-amber" : "ds-badge-green");
+                    <tr>
+                        <td>
+                            <input type="hidden" name="Items[@i].SigningKeyName" value="@s.SigningKeyName" />
+                            <strong>@s.SigningKeyName</strong>
+                            <div class="ds-file-meta">@(s.Type ?? "—")</div>
+                        </td>
+                        <td>
+                            <input type="text" name="Items[@i].DisplayName" value="@Model.Items[i].DisplayName" class="ds-input" />
+                        </td>
+                        <td style="font-size: 0.82rem;">
+                            <div><strong>@(s.CommonName ?? "—")</strong></div>
+                            <div class="ds-file-meta">@(s.Organization ?? "—")</div>
+                        </td>
+                        <td>
+                            @if (s.NotAfter.HasValue)
+                            {
+                                <span class="ds-badge @badgeCls">@s.NotAfter.Value.LocalDateTime.ToString("yyyy.MM.dd")</span>
+                            }
+                        </td>
+                        <td>
+                            <input type="checkbox" name="Items[@i].IsHidden" value="true" checked="@Model.Items[i].IsHidden" />
+                            <input type="hidden" name="Items[@i].IsHidden" value="false" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <button type="submit" class="ds-btn ds-btn-primary">@L["Bélyegzők mentése"]</button>
+    </form>
+}

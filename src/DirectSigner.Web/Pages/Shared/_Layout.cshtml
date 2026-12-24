@@ -1,0 +1,107 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<AppUser> UserManager
+@{
+    var currentUser = User.Identity?.IsAuthenticated == true ? await UserManager.GetUserAsync(User) : null;
+    bool isAdmin = User.IsInRole(AppRoles.Admin);
+    string activePage = ViewData["ActiveNav"] as string ?? "";
+    string uiLang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "hu";
+    string returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var scriptText = SharedResource.ScriptKeys.ToDictionary(k => k, k => L[k].Value);
+}
+<!DOCTYPE html>
+<html lang="@uiLang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Direct Signer</title>
+    <link rel="icon" href="~/favicon.ico" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-path-base="@Context.Request.PathBase">
+    <div class="ds-page-shell">
+        <header class="ds-topbar">
+            <div class="ds-topbar-left">
+                <a asp-page="/Index" class="ds-brand">
+                    <span class="ds-brand-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                    </span>
+                    <span>
+                        <span class="ds-brand-name">Direct Signer</span>
+                        <span class="ds-brand-sub">@L["Hitelesítő"]</span>
+                    </span>
+                </a>
+                @if (User.Identity?.IsAuthenticated == true && currentUser is not null && !currentUser.MustChangePassword)
+                {
+                    <span class="ds-breadcrumb-sep" aria-hidden="true">›</span>
+                    <nav class="ds-nav" aria-label="@L["Fő navigáció"]">
+                        <a asp-page="/Index" class="ds-nav-link @(activePage == "Home" ? "active" : "")">@L["Hitelesítés"]</a>
+                        <a asp-page="/History" class="ds-nav-link @(activePage == "History" ? "active" : "")">@L["Előzmények"]</a>
+                        <a asp-page="/Validate" class="ds-nav-link @(activePage == "Validate" ? "active" : "")">@L["Ellenőrzés"]</a>
+                        <a asp-page="/Extend" class="ds-nav-link @(activePage == "Extend" ? "active" : "")">@L["Kiterjesztés"]</a>
+                        <a asp-page="/Help" class="ds-nav-link @(activePage == "Help" ? "active" : "")">@L["Súgó / Beállítás"]</a>
+                        @if (isAdmin)
+                        {
+                            <a asp-page="/Admin/Users" class="ds-nav-link @(activePage == "Admin" ? "active" : "")">Admin</a>
+                        }
+                    </nav>
+                }
+            </div>
+
+            <div class="ds-topbar-right">
+                <nav class="ds-lang" aria-label="@L["Nyelv"]">
+                    <a href="@Url.Content($"~/Language/hu?returnUrl={Uri.EscapeDataString(returnUrl)}")"
+                       class="ds-lang-link @(uiLang == "hu" ? "active" : "")" lang="hu" aria-current="@(uiLang == "hu" ? "true" : null)">HU</a>
+                    <a href="@Url.Content($"~/Language/en?returnUrl={Uri.EscapeDataString(returnUrl)}")"
+                       class="ds-lang-link @(uiLang == "en" ? "active" : "")" lang="en" aria-current="@(uiLang == "en" ? "true" : null)">EN</a>
+                </nav>
+                @if (User.Identity?.IsAuthenticated == true && currentUser is not null)
+                {
+                    <details class="ds-user-menu">
+                        <summary class="ds-user-trigger">
+                            <span class="ds-user-avatar" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <span class="ds-user-label">@(string.IsNullOrWhiteSpace(currentUser.FullName) ? currentUser.UserName : currentUser.FullName)</span>
+                        </summary>
+                        <div class="ds-user-dropdown">
+                            <div class="ds-user-meta">
+                                <strong>@currentUser.FullName</strong>
+                                <span>@currentUser.UserName</span>
+                            </div>
+                            <a asp-page="/Account/ChangePassword" class="ds-dropdown-item">@L["Jelszócsere"]</a>
+                            <form method="post" asp-page="/Account/Logout">
+                                <button type="submit" class="ds-dropdown-item ds-dropdown-danger">@L["Kijelentkezés"]</button>
+                            </form>
+                        </div>
+                    </details>
+                }
+            </div>
+        </header>
+
+        <main class="ds-main">
+            @if (TempData["StatusMessage"] is string statusMsg)
+            {
+                <div class="ds-alert ds-alert-success">@statusMsg</div>
+            }
+            @if (TempData["ErrorMessage"] is string errMsg)
+            {
+                <div class="ds-alert ds-alert-danger">@errMsg</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    @* JSON data block, not script: the CSP (script-src 'self') blocks inline scripts. *@
+    <script type="application/json" id="ds-text">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(scriptText))</script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

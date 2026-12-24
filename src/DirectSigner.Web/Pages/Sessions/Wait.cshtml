@@ -1,0 +1,116 @@
+@page "{id:guid}"
+@model DirectSigner.Web.Pages.Sessions.WaitModel
+@{
+    bool isExtension = Model.Session.Operation == SessionOperation.Extend;
+    ViewData["Title"] = isExtension
+        ? L["Kiterjesztés folyamatban"]
+        : (Model.Session.IsTestSession ? L["Személyes aláírás próbája"] : L["Hitelesítés folyamatban"]);
+    ViewData["ActiveNav"] = isExtension ? "Extend" : (Model.Session.IsTestSession ? "Help" : "Home");
+}
+
+<div id="wait-root"
+     data-session-id="@Model.Session.Id"
+     data-is-test="@(Model.Session.IsTestSession ? "true" : "false")"
+     data-status="@Model.Session.Status">
+    @Html.AntiForgeryToken()
+
+    <h1 class="ds-page-title">
+        @(isExtension ? L["Dokumentum kiterjesztése"] : (Model.Session.IsTestSession ? L["Személyes aláírás próbája"] : L["Dokumentumok hitelesítése"]))
+    </h1>
+    <p class="ds-page-subtitle">
+        @if (isExtension)
+        {
+            <span>@L["Művelet:"] <strong>@L["Kiterjesztés"]</strong></span>
+        }
+        else
+        {
+            <span>@L["Mód:"] <strong>@SessionOutputHelper.FormatSigningName(Model.Session, L)</strong></span>
+        }
+        • @L["Szint:"] <strong>@Model.Session.SignatureLevel.ToUpperInvariant()</strong>
+    </p>
+
+    <div id="wait-status-banner" class="ds-alert ds-alert-info">
+        @if (Model.Session.Status == SessionStatus.AwaitingApproval)
+        {
+            <span>@L["Az aláírás még nem indult el ({0} / {1}. lépés). Kattintson az „Aláírás indítása” gombra a helyi aláíró program megnyitásához.", Model.CurrentStep, Model.TotalSteps]</span>
+        }
+        else if (Model.Session.Status == SessionStatus.DelayedQueued)
+        {
+            <span>@L["Az időbélyeg- vagy visszavonási szolgáltatás jelenleg késik. A hitelesítés a háttérben lefut, az eredmény az Előzményekben fog megjelenni."]</span>
+        }
+        else if (Model.Session.IsTestSession && Model.Session.Status == SessionStatus.Completed)
+        {
+            <span><strong>@L["Sikeres próba!"]</strong> @L["A helyi aláíró program és a tanúsítvány megfelelően működik."]</span>
+        }
+        else if (Model.Session.IsTestSession && Model.Session.Status == SessionStatus.Failed)
+        {
+            <span><strong>@L["Sikertelen próba:"]</strong> @L[Model.Session.Submissions.FirstOrDefault(s => s.ErrorMessage != null)?.ErrorMessage ?? "A próba meghiúsult."]</span>
+        }
+        else
+        {
+            <span><span class="ds-spinner" style="vertical-align: middle; margin-right: 8px;"></span>
+                @(isExtension ? L["A kiterjesztés folyamatban van, kérjük várjon..."] : L["Feldolgozás alatt, kérjük várjon..."])</span>
+        }
+    </div>
+
+    <div id="approval-panel" class="@(Model.ActiveApproval is null ? "ds-hidden" : "")" style="padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft); margin-bottom: 18px;">
+        <h2 style="margin: 0 0 8px; font-size: 1.05rem;">
+            @L["Helyi aláírás indítása"] (<span id="step-indicator">@Model.CurrentStep / @Model.TotalSteps</span>@L[". lépés"])
+        </h2>
+        <p style="margin: 0 0 12px; color: var(--text-muted); font-size: 0.9rem;">
+            @L["Kattintson az „Aláírás indítása” gombra a helyi aláíró program megnyitásához. A program a várt aláíróhoz tartozó tanúsítványt automatikusan kiválasztja; ha több egyező van, választania kell. A PIN-kódot a kártya szoftvere, mTKSZ esetén a telefonos alkalmazás kéri."]
+        </p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <a id="launch-signer-btn"
+               href="@(Model.ActiveLaunchUrl ?? "#")"
+               class="ds-btn ds-btn-primary ds-btn-attention @(Model.ActiveLaunchUrl is null ? "ds-hidden" : "")">
+                @L["Aláírás indítása"]
+            </a>
+            <button type="button"
+                    id="renew-token-btn"
+                    data-submission-id="@(Model.ActiveApproval?.Id.ToString() ?? "")"
+                    class="ds-btn ds-btn-secondary">
+                @L["Link újrakérése"]
+            </button>
+            <button type="button" id="cancel-session-btn" class="ds-btn ds-btn-danger">
+                @L["Megszakítás"]
+            </button>
+        </div>
+
+        <p id="token-missing-warning" class="ds-field-error @(Model.ActiveLaunchUrl is not null || Model.ActiveApproval is null ? "ds-hidden" : "")" style="margin-top: 10px;">
+            @L["Az aláírási link lejárt vagy memóriából törlődött. Kattintson a „Link újrakérése” gombra."]
+        </p>
+    </div>
+
+    <div id="delayed-actions" class="@(Model.Session.Status == SessionStatus.DelayedQueued ? "" : "ds-hidden")" style="margin-bottom: 18px;">
+        <a asp-page="/History" class="ds-btn ds-btn-primary">@L["Tovább az Előzményekhez"]</a>
+    </div>
+
+    <div id="test-done-actions" class="@(Model.Session.IsTestSession && Model.Session.Status is SessionStatus.Completed or SessionStatus.Failed ? "" : "ds-hidden")" style="margin-bottom: 18px;">
+        <a asp-page="/Help" class="ds-btn ds-btn-primary">← @L["Vissza a Súgó / Beállítás oldalra"]</a>
+    </div>
+
+    <div class="ds-section">
+        <label class="ds-label">@L["Dokumentumok állapota"]</label>
+        <div id="wait-doc-list" class="ds-file-list">
+            @foreach (var doc in Model.Session.Documents.OrderBy(d => d.CreatedAt))
+            {
+                <div class="ds-file-row" data-doc-id="@doc.Id">
+                    <div class="ds-file-info">
+                        <span class="ds-file-name">@doc.OriginalFileName</span>
+                    </div>
+                    <span class="ds-badge ds-badge-gray js-doc-status">@doc.Status</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div id="non-approval-cancel" class="@(Model.ActiveApproval is not null || Model.Session.IsTestSession ? "ds-hidden" : "")">
+        <button type="button" id="cancel-session-alt-btn" class="ds-btn ds-btn-secondary ds-btn-sm">@L["Megszakítás"]</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/session-wait.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,104 @@
+@page
+@model DirectSigner.Web.Pages.HistoryModel
+@{
+    ViewData["Title"] = L["Előzmények"];
+    ViewData["ActiveNav"] = "History";
+}
+
+<h1 class="ds-page-title">@L["Előzmények"]</h1>
+<p class="ds-page-subtitle">@L["Az elmúlt 24 órában indított hitelesítési menetei. A lejárat után a fájlok automatikusan törlődnek."]</p>
+
+@if (Model.Sessions.Count == 0)
+{
+    <div class="ds-alert ds-alert-info">
+        @L["Még nincs aktív hitelesítési előzménye."] <a asp-page="/Index">@L["Dokumentumok hitelesítése"] →</a>
+    </div>
+}
+else
+{
+    <table class="ds-table">
+        <thead>
+            <tr>
+                <th>@L["Időpont"]</th>
+                <th>@L["Művelet / Mód"]</th>
+                <th>@L["Fájlok"]</th>
+                <th>@L["Állapot"]</th>
+                <th>@L["Hátralévő idő"]</th>
+                <th>@L["Műveletek"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Sessions)
+            {
+                var s = item.Session;
+                string badgeCls = s.Status switch
+                {
+                    SessionStatus.Completed => "ds-badge-green",
+                    SessionStatus.PartiallyCompleted or SessionStatus.DelayedQueued or SessionStatus.AwaitingApproval => "ds-badge-amber",
+                    SessionStatus.Failed or SessionStatus.Cancelled => "ds-badge-red",
+                    _ => "ds-badge-blue"
+                };
+
+                <tr>
+                    <td style="white-space: nowrap;">@s.CreatedAt.LocalDateTime.ToString("yyyy.MM.dd HH:mm")</td>
+                    <td>
+                        <div><strong>@SessionOutputHelper.FormatSigningName(s, L)</strong></div>
+                        <div class="ds-file-meta">
+                            @(s.Operation == SessionOperation.Extend ? L["Cél: {0}", s.SignatureLevel.ToUpperInvariant()] : s.SignatureLevel.ToUpperInvariant())
+                        </div>
+                    </td>
+                    <td>
+                        @foreach (var entry in item.Outputs)
+                        {
+                            <div style="margin-bottom: 4px;">
+                                @if (entry.CanDownload)
+                                {
+                                    <a href="@Url.Content($"~/api/sessions/{s.Id}/download/{entry.RepresentativeDocumentId}")">@entry.OutputFileName</a>
+                                }
+                                else
+                                {
+                                    <span>@entry.OutputFileName</span>
+                                }
+                                @if (entry.SourceFileNames.Count > 1)
+                                {
+                                    <span class="ds-file-meta">@L["({0} fájl)", entry.SourceFileNames.Count]</span>
+                                }
+                            </div>
+                        }
+                    </td>
+                    <td><span class="ds-badge @badgeCls">@SessionOutputHelper.FormatSessionStatus(s.Status, L)</span></td>
+                    <td style="white-space: nowrap;">@SessionOutputHelper.FormatRemainingTime(s.ExpiresAt, L)</td>
+                    <td>
+                        <div class="ds-action-row">
+                            @if (s.Status is SessionStatus.AwaitingApproval or SessionStatus.InProgress)
+                            {
+                                <a asp-page="/Sessions/Wait" asp-route-id="@s.Id" class="ds-btn ds-btn-secondary ds-btn-sm">@L["Megnyitás"]</a>
+                            }
+                            <div class="ds-inline-actions">
+                                @if (item.DownloadableCount >= 1)
+                                {
+                                    <a href="@Url.Content($"~/api/sessions/{s.Id}/zip")" class="ds-btn ds-btn-secondary ds-btn-sm"
+                                       title="@L["Összes letöltése ZIP-ben"]">.zip</a>
+                                }
+                                <form method="post" asp-page-handler="DeleteNow" asp-route-sessionId="@s.Id"
+                                      data-confirm="@L["Biztosan azonnal törli ezt a menetet?"]">
+                                    <button type="submit" class="ds-btn ds-btn-danger ds-btn-sm ds-icon-btn"
+                                            title="@L["Azonnali törlés"]" aria-label="@L["Azonnali törlés"]">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                            <path d="M10 11v6"></path>
+                                            <path d="M14 11v6"></path>
+                                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

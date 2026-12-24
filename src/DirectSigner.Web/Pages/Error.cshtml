@@ -1,0 +1,14 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = L["Hiba történt"];
+}
+
+<div class="ds-alert ds-alert-danger">
+    <strong>@L["Váratlan hiba történt a kérés feldolgozása közben."]</strong>
+</div>
+@if (Model.ShowRequestId)
+{
+    <p class="ds-file-meta">@L["Kérés azonosító:"] <code>@Model.RequestId</code></p>
+}
+<a asp-page="/Index" class="ds-btn ds-btn-secondary">← @L["Vissza a főoldalra"]</a>

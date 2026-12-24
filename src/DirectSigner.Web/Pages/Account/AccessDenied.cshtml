@@ -1,0 +1,9 @@
+@page
+@{
+    ViewData["Title"] = L["Hozzáférés megtagadva"];
+}
+
+<div class="ds-alert ds-alert-danger">
+    <strong>@L["Hozzáférés megtagadva:"]</strong> @L["Nincs jogosultsága az oldal megtekintéséhez."]
+</div>
+<a asp-page="/Index" class="ds-btn ds-btn-secondary">← @L["Vissza a főoldalra"]</a>

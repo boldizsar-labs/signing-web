@@ -1,0 +1,258 @@
+﻿@page
+@model DirectSigner.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = L["Dokumentumok hitelesítése"];
+    ViewData["ActiveNav"] = "Home";
+    var nonExpiredStamps = Model.AvailableStamps.Where(s => !s.IsExpired).ToList();
+    var selectedStamp = Model.AvailableStamps.FirstOrDefault(s => s.SigningKeyName == Model.SelectedStampKey)
+                        ?? nonExpiredStamps.FirstOrDefault();
+    // The Index page lives at the PathBase root. Keep the trailing slash explicitly: Caddy would
+    // otherwise redirect /direct-signer to /direct-signer/ and the POST body would be lost.
+    string startAction = Url.Content("~/") + "?handler=Start";
+}
+
+<h1 class="ds-page-title">@L["Dokumentumok hitelesítése"]</h1>
+<p class="ds-page-subtitle">@L["Töltse fel a dokumentumokat, válassza ki a hitelesítési módot és indítsa el a folyamatot."]</p>
+
+@if (!Model.ServiceReachable)
+{
+    <div class="ds-alert ds-alert-danger">
+        <strong>@L["Hitelesítő szolgáltatás nem elérhető:"]</strong> @(Model.ServiceError ?? L["Ellenőrizze a sign-service kapcsolatot."])
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.ActionError))
+{
+    <div class="ds-alert ds-alert-danger">@Model.ActionError</div>
+}
+
+<div id="upload-error-box" class="ds-alert ds-alert-danger ds-hidden"></div>
+
+<form method="post" action="@startAction" id="signing-form"
+      data-session-id="@Model.DraftSession.Id"
+      data-max-mb="@Model.MaxFileSizeMb"
+      data-max-files="@Model.MaxFilesPerSession">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="DraftSessionId" value="@Model.DraftSession.Id" />
+    <input type="hidden" asp-for="SelectedStampKey" id="selected-stamp-input" value="@(selectedStamp?.SigningKeyName ?? "")" />
+
+    <div class="ds-section">
+        <div id="dropzone" class="ds-dropzone" tabindex="0" role="button" aria-label="@L["Dokumentumok feltöltése"]">
+            <input type="file" id="file-picker" multiple class="ds-hidden" />
+            <div class="ds-dropzone-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </div>
+            <div class="ds-dropzone-title">@L["Dokumentumok feltöltése"]</div>
+            <div class="ds-dropzone-sub">@L["Húzza ide a fájlokat, vagy böngésszen a számítógépéről"]</div>
+            <div class="ds-dropzone-hint">@L["Támogatott formátumok: PDF és egyéb fájlok • Max. {0} MB (legfeljebb {1} fájl)", Model.MaxFileSizeMb, Model.MaxFilesPerSession]</div>
+        </div>
+
+        <div id="file-list" class="ds-file-list">
+            @foreach (var doc in Model.DraftSession.Documents.OrderBy(d => d.CreatedAt))
+            {
+                <div class="ds-file-row" data-doc-id="@doc.Id" data-is-pdf="@(doc.IsPdf ? "true" : "false")">
+                    <div class="ds-file-info">
+                        <span class="ds-badge @(doc.IsPdf ? "ds-badge-blue" : "ds-badge-gray")">@(doc.IsPdf ? "PDF" : L["Egyéb"])</span>
+                        <span class="ds-file-name">@doc.OriginalFileName</span>
+                        <span class="ds-file-meta">@((doc.FileSizeBytes / 1024.0 / 1024.0 >= 0.1) ? $"{doc.FileSizeBytes / 1024.0 / 1024.0:F2} MB" : $"{Math.Max(1, doc.FileSizeBytes / 1024)} KB")</span>
+                    </div>
+                    <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm js-remove-file" data-doc-id="@doc.Id" title="@L["Eltávolítás"]">@L["Eltávolítás"]</button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="ds-section">
+        <label class="ds-label">@L["Hitelesítési mód"]</label>
+        <div class="ds-radio-cards">
+            <label class="ds-radio-card @(!Model.CanPersonalSign ? "disabled" : "") @(Model.SelectedMode == SigningMode.Personal ? "selected" : "")"
+                   title="@L["A felhasználó saját nevében, természetes személyként ír alá"]">
+                <input type="radio" asp-for="SelectedMode" value="Personal" disabled="@(!Model.CanPersonalSign)" class="js-mode-radio" />
+                <div>
+                    <div class="ds-card-title">@L["Személyes aláírás"]</div>
+                    <div class="ds-card-desc">
+                        @L["Természetes személyként, saját névre szóló minősített aláírással"]
+                        @if (!Model.CanPersonalSign)
+                        {
+                            <br /><strong>@L["Nincs engedélyezve vagy hiányzik a tanúsítvány-azonosító (Admin beállítás szükséges)."]</strong>
+                        }
+                    </div>
+                </div>
+            </label>
+
+            <label class="ds-radio-card @(Model.SelectedMode == SigningMode.Seal ? "selected" : "")"
+                   title="@L["Céges bélyegző elhelyezése"]">
+                <input type="radio" asp-for="SelectedMode" value="Seal" class="js-mode-radio" />
+                <div>
+                    <div class="ds-card-title">@L["Elektronikus bélyegzés"]</div>
+                    <div class="ds-card-desc">@L["Szervezet / cég nevében történő hitelesítés"]</div>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div id="stamp-section" class="ds-section @(Model.SelectedMode == SigningMode.Seal ? "" : "ds-hidden")">
+        <label class="ds-label">@L["Válasszon elektronikus bélyegzőt"]</label>
+        @if (Model.AvailableStamps.Count == 0)
+        {
+            <div class="ds-alert ds-alert-warning">
+                @L["Önnek jelenleg nincs engedélyezett elektronikus bélyegzője. Forduljon a rendszergazdához."]
+            </div>
+        }
+        else
+        {
+            <div class="ds-stamp-select-wrap" id="stamp-dropdown">
+                <button type="button" class="ds-stamp-trigger" id="stamp-trigger" aria-expanded="false">
+                    <span id="stamp-trigger-label">
+                        @(selectedStamp is not null ? selectedStamp.DisplayName : L["Válasszon bélyegzőt..."])
+                    </span>
+                    <span id="stamp-trigger-badge">
+                        @if (selectedStamp is not null)
+                        {
+                            if (selectedStamp.IsExpired)
+                            {
+                                <span class="ds-badge ds-badge-red">@L["Lejárt: {0}", selectedStamp.NotAfter?.LocalDateTime.ToString("yyyy.MM.dd") ?? ""]</span>
+                            }
+                            else if (selectedStamp.IsExpiringSoon)
+                            {
+                                <span class="ds-badge ds-badge-amber">@L["⚠ Hamarosan lejár: {0}-ig", selectedStamp.NotAfter?.LocalDateTime.ToString("yyyy.MM.dd") ?? ""]</span>
+                            }
+                            else if (selectedStamp.NotAfter.HasValue)
+                            {
+                                <span class="ds-badge ds-badge-green">@L["Érvényes: {0}-ig", selectedStamp.NotAfter.Value.LocalDateTime.ToString("yyyy.MM.dd")]</span>
+                            }
+                        }
+                    </span>
+                </button>
+                <div class="ds-stamp-menu ds-hidden" id="stamp-menu">
+                    @if (Model.AvailableStamps.Count >= 10)
+                    {
+                        <input type="text" id="stamp-search" class="ds-stamp-search" placeholder="@L["Keresés név vagy szervezet szerint..."]" />
+                    }
+                    @foreach (var stamp in Model.AvailableStamps)
+                    {
+                        string badgeClass = stamp.IsExpired ? "ds-badge-red" : (stamp.IsExpiringSoon ? "ds-badge-amber" : "ds-badge-green");
+                        string notAfter = stamp.NotAfter?.LocalDateTime.ToString("yyyy.MM.dd") ?? "";
+                        string badgeText = stamp.IsExpired
+                            ? L["Lejárt: {0}", notAfter]
+                            : stamp.IsExpiringSoon
+                                ? L["⚠ Hamarosan lejár: {0}-ig", notAfter]
+                                : stamp.NotAfter.HasValue
+                                    ? L["Érvényes: {0}-ig", notAfter]
+                                    : L["Érvényes"];
+
+                        <button type="button"
+                                class="ds-stamp-option @(selectedStamp?.SigningKeyName == stamp.SigningKeyName ? "selected" : "")"
+                                data-key="@stamp.SigningKeyName"
+                                data-label="@stamp.DisplayName"
+                                data-badge-class="@badgeClass"
+                                data-badge-text="@badgeText"
+                                disabled="@stamp.IsExpired">
+                            <span>@stamp.DisplayName</span>
+                            <span class="ds-badge @badgeClass">@badgeText</span>
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div id="asic-grouping-section" class="ds-section ds-hidden">
+        <label class="ds-label">@L["Több nem PDF fájl csomagolása (ASiC-E)"]</label>
+        <div class="ds-radio-cards">
+            <label class="ds-radio-card @(Model.AsicGrouping == AsicGrouping.SingleContainer ? "selected" : "")">
+                <input type="radio" asp-for="AsicGrouping" value="SingleContainer" class="js-asic-radio" />
+                <div>
+                    <div class="ds-card-title">@L["Közös konténerbe"]</div>
+                    <div class="ds-card-desc">@L["Egy közös ASiC-E konténer, egyetlen hitelesítéssel az összes nem PDF fájlon"]</div>
+                </div>
+            </label>
+            <label class="ds-radio-card @(Model.AsicGrouping == AsicGrouping.PerFile ? "selected" : "")">
+                <input type="radio" asp-for="AsicGrouping" value="PerFile" class="js-asic-radio" />
+                <div>
+                    <div class="ds-card-title">@L["Fájlonként külön konténerbe"]</div>
+                    <div class="ds-card-desc">@L["Minden nem PDF fájl saját, külön ASiC-E konténert kap"]</div>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div id="clause-section" class="ds-section ds-hidden">
+        <div class="ds-toggle-row ds-clause-toggle">
+            <label class="ds-switch">
+                <input type="checkbox" asp-for="AddClause" id="add-clause-toggle"
+                       aria-controls="clause-fields" aria-expanded="false" />
+                <span class="ds-slider"></span>
+            </label>
+            <label class="ds-clause-toggle-label" for="add-clause-toggle">
+                <span class="ds-card-title ds-clause-toggle-title">@L["Hitelesítési záradék hozzáadása"]</span>
+                <span class="ds-card-desc">@L["Alapértelmezésben nincs záradék. Kapcsolja be, ha szükséges."]</span>
+            </label>
+        </div>
+        <div id="clause-fields" class="ds-hidden">
+            <div class="ds-clause-grid">
+                <div>
+                    <label asp-for="ClauseText" class="ds-label"></label>
+                    <textarea asp-for="ClauseText" id="ClauseText" class="ds-input ds-textarea" rows="4"
+                              maxlength="4000" placeholder="@L["Pl. Hiteles másolat. Készítette: ..."]"></textarea>
+                    <div class="ds-file-meta">@L["Legfeljebb 4000 karakter."]</div>
+                </div>
+                <div>
+                    <label asp-for="ClauseFileName" class="ds-label"></label>
+                    <input asp-for="ClauseFileName" class="ds-input" />
+                    <label asp-for="ClauseMode" class="ds-label"></label>
+                    <select asp-for="ClauseMode" class="ds-select">
+                        <option value="annotation">@L["Megjegyzés (gemkapocs) – aláírt PDF-hez is"]</option>
+                        <option value="attachment">@L["Csatolmány – új PDF-hez"]</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ds-section">
+        <div class="ds-options-stack">
+            <div class="ds-option-block">
+                <label asp-for="SignatureLevel" class="ds-label">@L["Aláírási szint"]</label>
+                <select asp-for="SignatureLevel" class="ds-select">
+                    <option value="b-lt">@L["Szabványos hosszú távú (B-LT) – ajánlott"]</option>
+                    <option value="b-lta">@L["Archív minőség (B-LTA) – időbélyeggel megújítható"]</option>
+                </select>
+            </div>
+
+            <div class="ds-option-block">
+                <div class="ds-label" id="visible-sig-label">@L["Látható hitelesítési kép elhelyezése a dokumentumon"]</div>
+                <div class="ds-toggle-row">
+                    <label class="ds-switch">
+                        <input type="checkbox" asp-for="VisibleSignature" id="visible-sig-toggle"
+                               aria-labelledby="visible-sig-label" />
+                        <span class="ds-slider"></span>
+                    </label>
+                    <div class="ds-card-desc">@L["Megjeleníti az aláírás vagy bélyegző vizuális képét a PDF-en."]</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="approval-forecast" class="ds-alert ds-alert-info ds-hidden"></div>
+
+    <div class="ds-section">
+        <button type="submit" id="submit-btn" class="ds-btn ds-btn-primary ds-btn-block" disabled>
+            @L["Dokumentumok hitelesítése ({0} db)", 0]
+        </button>
+
+        <div class="ds-action-footer">
+            <button type="button" id="cancel-draft-btn"
+                    class="ds-btn ds-btn-secondary ds-btn-sm @(Model.DraftSession.Documents.Count == 0 ? "ds-hidden" : "")">@L["Mégse"]</button>
+            <p class="ds-security-note">@L["A dokumentumok titkosított kapcsolaton keresztül kerülnek feldolgozásra."]</p>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/signer-home.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,59 @@
+@page
+@model DirectSigner.Web.Pages.Admin.SettingsModel
+@{
+    ViewData["Title"] = L["Admin – Beállítások"];
+    ViewData["ActiveNav"] = "Admin";
+    ViewData["AdminTab"] = "Settings";
+}
+
+<h1 class="ds-page-title">@L["Adminisztráció"]</h1>
+<partial name="_AdminNav" />
+
+<form method="post" style="max-width: 620px;">
+    <div asp-validation-summary="ModelOnly" class="ds-alert ds-alert-danger"></div>
+
+    <div class="ds-field">
+        <label asp-for="Input.DefaultSignatureLevel" class="ds-label"></label>
+        <select asp-for="Input.DefaultSignatureLevel" class="ds-select">
+            <option value="b-lt">@L["Szabványos hosszú távú (B-LT)"]</option>
+            <option value="b-lta">@L["Archív minőség (B-LTA)"]</option>
+        </select>
+    </div>
+
+    <div class="ds-field">
+        <label asp-for="Input.ExpiringWarningDays" class="ds-label"></label>
+        <input asp-for="Input.ExpiringWarningDays" class="ds-input" type="number" min="1" max="365" />
+        <span asp-validation-for="Input.ExpiringWarningDays" class="ds-field-error"></span>
+    </div>
+
+    <div class="ds-field">
+        <label asp-for="Input.RetentionHours" class="ds-label"></label>
+        <input asp-for="Input.RetentionHours" class="ds-input" type="number" min="1" max="168" />
+        <span asp-validation-for="Input.RetentionHours" class="ds-field-error"></span>
+    </div>
+
+    <div class="ds-field">
+        <label asp-for="Input.DefaultAppearanceTemplate" class="ds-label"></label>
+        @if (Model.AppearanceTemplates.Count > 0)
+        {
+            <select asp-for="Input.DefaultAppearanceTemplate" class="ds-select">
+                <option value="">@L["Kulcs alapértelmezettje"]</option>
+                @foreach (string tpl in Model.AppearanceTemplates)
+                {
+                    <option value="@tpl">@tpl</option>
+                }
+            </select>
+        }
+        else
+        {
+            <input asp-for="Input.DefaultAppearanceTemplate" class="ds-input" placeholder="@L["Sablon neve (üresen a kulcs alapértelmezettje)"]" />
+        }
+    </div>
+
+    <div class="ds-field">
+        <label asp-for="Input.LocalSignerDownloadUrl" class="ds-label"></label>
+        <input asp-for="Input.LocalSignerDownloadUrl" class="ds-input" placeholder="https://..." />
+    </div>
+
+    <button type="submit" class="ds-btn ds-btn-primary">@L["Beállítások mentése"]</button>
+</form>

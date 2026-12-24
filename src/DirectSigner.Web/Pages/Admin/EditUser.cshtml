@@ -1,0 +1,85 @@
+@page "{id:guid}"
+@model DirectSigner.Web.Pages.Admin.EditUserModel
+@{
+    ViewData["Title"] = L["Felhasználó szerkesztése – {0}", Model.TargetUser.UserName ?? ""];
+    ViewData["ActiveNav"] = "Admin";
+    ViewData["AdminTab"] = "Users";
+}
+
+<h1 class="ds-page-title">@L["Felhasználó szerkesztése: {0}", Model.TargetUser.UserName ?? ""]</h1>
+<partial name="_AdminNav" />
+
+<form method="post" asp-page-handler="Save" asp-route-id="@Model.TargetUser.Id" style="margin-bottom: 24px;">
+    <div asp-validation-summary="ModelOnly" class="ds-alert ds-alert-danger"></div>
+
+    <div class="ds-options-grid" style="margin-bottom: 18px;">
+        <div>
+            <label asp-for="Input.FullName" class="ds-label"></label>
+            <input asp-for="Input.FullName" class="ds-input" />
+            <span asp-validation-for="Input.FullName" class="ds-field-error"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.Role" class="ds-label"></label>
+            <select asp-for="Input.Role" class="ds-select">
+                <option value="User">@L["Felhasználó"]</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; padding-top: 24px;">
+            <input type="checkbox" asp-for="Input.IsActive" />
+            <label asp-for="Input.IsActive" style="font-weight: 600;">@L["Aktív fiók (belépés engedélyezve)"]</label>
+        </div>
+    </div>
+
+    <div class="ds-section" style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 18px;">
+        <h2 style="margin-top: 0; font-size: 1rem;">@L["Személyes aláírás (helyi aláíró program)"]</h2>
+        <div class="ds-field" style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" asp-for="Input.PersonalSigningEnabled" />
+            <label asp-for="Input.PersonalSigningEnabled" style="font-weight: 600;"></label>
+        </div>
+        <div class="ds-field" style="margin-bottom: 0;">
+            <label asp-for="Input.ExpectedSignerIdentifier" class="ds-label"></label>
+            <input asp-for="Input.ExpectedSignerIdentifier" class="ds-input" placeholder="@L["pl. serialNumber:PNOHU-123456 vagy sha256:abcd..."]" />
+            <span asp-validation-for="Input.ExpectedSignerIdentifier" class="ds-field-error"></span>
+        </div>
+    </div>
+
+    <div class="ds-section" style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 18px;">
+        <h2 style="margin-top: 0; font-size: 1rem;">@L["Engedélyezett elektronikus bélyegzők"]</h2>
+        @if (Model.AllStamps.Count == 0)
+        {
+            <p class="ds-file-meta">@L["Nem érhető el bélyegzőlista a sign-service-ből."]</p>
+        }
+        else
+        {
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+                @foreach (var stamp in Model.AllStamps)
+                {
+                    bool isChecked = Model.SelectedStamps.Contains(stamp.SigningKeyName);
+                    <label style="display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff;">
+                        <input type="checkbox" name="SelectedStamps" value="@stamp.SigningKeyName" checked="@isChecked" />
+                        <span>
+                            <strong>@stamp.DisplayName</strong>
+                            <span class="ds-file-meta" style="display: block;">@stamp.SigningKeyName @(stamp.IsHidden ? L["(Rejtett)"] : "")</span>
+                        </span>
+                    </label>
+                }
+            </div>
+        }
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <button type="submit" class="ds-btn ds-btn-primary">@L["Módosítások mentése"]</button>
+        <a asp-page="/Admin/Users" class="ds-btn ds-btn-secondary">@L["Vissza"]</a>
+    </div>
+</form>
+
+<div style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft);">
+    <h2 style="margin-top: 0; font-size: 1rem;">@L["Ideiglenes jelszó beállítása (visszaállítás)"]</h2>
+    <form method="post" asp-page-handler="ResetPassword" asp-route-id="@Model.TargetUser.Id" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <input type="text" name="NewTemporaryPassword" class="ds-input" style="max-width: 340px;" placeholder="@L["Új ideiglenes jelszó (min. 12 karakter)"]" />
+        <button type="submit" class="ds-btn ds-btn-danger">@L["Jelszó visszaállítása"]</button>
+    </form>
+</div>

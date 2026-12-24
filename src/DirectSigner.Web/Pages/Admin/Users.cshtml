@@ -1,0 +1,98 @@
+@page
+@model DirectSigner.Web.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = L["Admin – Felhasználók"];
+    ViewData["ActiveNav"] = "Admin";
+    ViewData["AdminTab"] = "Users";
+}
+
+<h1 class="ds-page-title">@L["Adminisztráció"]</h1>
+<partial name="_AdminNav" />
+
+<div style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+    <div style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft);">
+        <h2 style="margin-top: 0; font-size: 1.05rem;">@L["Új felhasználó létrehozása"]</h2>
+        <div asp-validation-summary="ModelOnly" class="ds-alert ds-alert-danger"></div>
+        <form method="post" asp-page-handler="Create" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end;">
+            <div>
+                <label asp-for="NewUser.UserName" class="ds-label"></label>
+                <input asp-for="NewUser.UserName" class="ds-input" placeholder="@L["pl. kovacs.janos"]" />
+                <span asp-validation-for="NewUser.UserName" class="ds-field-error"></span>
+            </div>
+            <div>
+                <label asp-for="NewUser.FullName" class="ds-label"></label>
+                <input asp-for="NewUser.FullName" class="ds-input" placeholder="@L["pl. Kovács János"]" />
+                <span asp-validation-for="NewUser.FullName" class="ds-field-error"></span>
+            </div>
+            <div>
+                <label asp-for="NewUser.TemporaryPassword" class="ds-label"></label>
+                <input asp-for="NewUser.TemporaryPassword" class="ds-input" placeholder="@L["Min. 12 karakter (kis/nagybetű+szám)"]" />
+                <span asp-validation-for="NewUser.TemporaryPassword" class="ds-field-error"></span>
+            </div>
+            <div>
+                <label asp-for="NewUser.Role" class="ds-label"></label>
+                <select asp-for="NewUser.Role" class="ds-select">
+                    <option value="User">@L["Felhasználó"]</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <button type="submit" class="ds-btn ds-btn-primary">@L["Létrehozás"]</button>
+            </div>
+        </form>
+    </div>
+
+    <div>
+        <table class="ds-table">
+            <thead>
+                <tr>
+                    <th>@L["Felhasználónév"]</th>
+                    <th>@L["Teljes név"]</th>
+                    <th>@L["Szerepkör"]</th>
+                    <th>@L["Állapot"]</th>
+                    <th>@L["Személyes aláírás"]</th>
+                    <th>@L["Bélyegzők"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    <tr>
+                        <td><strong>@u.UserName</strong></td>
+                        <td>@u.FullName</td>
+                        <td><span class="ds-badge @(u.Role == AppRoles.Admin ? "ds-badge-blue" : "ds-badge-gray")">@(u.Role == AppRoles.Admin ? "Admin" : L["Felhasználó"])</span></td>
+                        <td>
+                            @if (!u.IsActive)
+                            {
+                                <span class="ds-badge ds-badge-red">@L["Letiltva"]</span>
+                            }
+                            else if (u.MustChangePassword)
+                            {
+                                <span class="ds-badge ds-badge-amber">@L["Jelszócserére vár"]</span>
+                            }
+                            else
+                            {
+                                <span class="ds-badge ds-badge-green">@L["Aktív"]</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.PersonalSigningEnabled && !string.IsNullOrWhiteSpace(u.ExpectedSignerIdentifier))
+                            {
+                                <span class="ds-badge ds-badge-green">@L["Engedélyezve"]</span>
+                            }
+                            else
+                            {
+                                <span class="ds-badge ds-badge-gray">@L["Nincs beállítva"]</span>
+                            }
+                        </td>
+                        <td>@L["{0} db", u.AllowedStampsCount]</td>
+                        <td>
+                            <a asp-page="/Admin/EditUser" asp-route-id="@u.Id" class="ds-btn ds-btn-secondary ds-btn-sm">@L["Szerkesztés"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

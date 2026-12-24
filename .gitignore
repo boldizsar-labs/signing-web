@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+.env
+/data/
+/storage/
+/publish/
+TestResults/
+/local/
+/downloads/

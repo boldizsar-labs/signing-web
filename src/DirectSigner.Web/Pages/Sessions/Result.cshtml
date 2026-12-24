@@ -1,0 +1,130 @@
+@page "{id:guid}"
+@model DirectSigner.Web.Pages.Sessions.ResultModel
+@{
+    bool isExtension = Model.Session.Operation == SessionOperation.Extend;
+    ViewData["Title"] = isExtension ? L["Kiterjesztés eredménye"] : L["Hitelesítés eredménye"];
+    ViewData["ActiveNav"] = isExtension ? "Extend" : "Home";
+    int downloadableCount = Model.OutputEntries.Count(e => e.CanDownload);
+    string statusLabel = isExtension
+        ? L["Kiterjesztve"]
+        : (Model.Session.Mode == SigningMode.Personal ? L["Aláírva"] : L["Bélyegzővel ellátva"]);
+    string successTitle = isExtension ? L["Sikeres kiterjesztés!"] : L["Sikeres hitelesítés!"];
+    string successDetails = isExtension
+        ? L["Célzott szint: {0}", Model.Session.SignatureLevel.ToUpperInvariant()]
+        : L["Felhasznált tanúsítvány / mód: {0} ({1})", SessionOutputHelper.FormatSigningName(Model.Session, L),
+            Model.Session.SignatureLevel.ToUpperInvariant()];
+    string failureTitle = isExtension ? L["Sikertelen kiterjesztés:"] : L["Sikertelen hitelesítés:"];
+    string failureMessage = isExtension
+        ? L["A PDF kiterjesztése meghiúsult."]
+        : L["A dokumentumok hitelesítése meghiúsult."];
+}
+
+@if (Model.Session.Status == SessionStatus.Completed)
+{
+    <div class="ds-alert ds-alert-success">
+        <strong>@successTitle</strong>
+        <span>@successDetails</span>
+    </div>
+}
+else if (Model.Session.Status == SessionStatus.PartiallyCompleted)
+{
+    <div class="ds-alert ds-alert-warning">
+        <strong>@L["Részleges siker:"]</strong> @L["Egyes dokumentumok feldolgozása sikeres volt, mások hibával zárultak."]
+    </div>
+}
+else if (Model.Session.Status == SessionStatus.DelayedQueued)
+{
+    <div class="ds-alert ds-alert-info">
+        <strong>@L["Feldolgozás késleltetve:"]</strong> @L["A feladat a háttérben fut tovább, az elkészült fájlok az Előzmények menüpontban jelennek meg."]
+    </div>
+}
+else
+{
+    <div class="ds-alert ds-alert-danger">
+        <strong>@failureTitle</strong>
+        <span>@failureMessage</span>
+    </div>
+}
+
+<h1 class="ds-page-title">@(isExtension ? L["Kiterjesztett dokumentum"] : L["Hitelesített dokumentumok"])</h1>
+<p class="ds-page-subtitle">
+    @L["A fájlok biztonsági okokból"] <strong>@L["{0} órán belül", Model.RetentionHours]</strong> @L["automatikusan törlődnek a szerverről"]
+    @if (Model.Session.ExpiresAt.HasValue)
+    {
+        <span>@L["(hátralévő idő: {0})", SessionOutputHelper.FormatRemainingTime(Model.Session.ExpiresAt, L)]</span>
+    }.
+</p>
+
+<div class="ds-file-list" style="margin-bottom: 20px;">
+    @foreach (var entry in Model.OutputEntries)
+    {
+        <div class="ds-file-row">
+            <div class="ds-file-info">
+                @if (entry.Status == DocumentStatus.Done)
+                {
+                    <span class="ds-badge ds-badge-green">@statusLabel</span>
+                }
+                else if (entry.Status == DocumentStatus.Failed)
+                {
+                    <span class="ds-badge ds-badge-red">@L["Sikertelen"]</span>
+                }
+                else
+                {
+                    <span class="ds-badge ds-badge-amber">@L["Függőben"]</span>
+                }
+
+                <div>
+                    <div class="ds-file-name">@entry.OutputFileName</div>
+                    @if (entry.SourceFileNames.Count > 1)
+                    {
+                        <div class="ds-file-meta">@L["Tartalom:"] @string.Join(", ", entry.SourceFileNames)</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(entry.ErrorMessage))
+                    {
+                        <div class="ds-field-error">@L[entry.ErrorMessage]</div>
+                    }
+                </div>
+            </div>
+
+            @if (entry.CanDownload)
+            {
+                <a href="@Url.Content($"~/api/sessions/{Model.Session.Id}/download/{entry.RepresentativeDocumentId}")" class="ds-btn ds-btn-secondary ds-btn-sm">
+                    @L["Letöltés"]
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+    @if (downloadableCount >= 1)
+    {
+        <a href="@Url.Content($"~/api/sessions/{Model.Session.Id}/zip")" class="ds-btn ds-btn-primary">
+            @L["Összes letöltése (.zip)"]
+        </a>
+    }
+
+    <form method="post" asp-page-handler="DeleteNow" asp-route-id="@Model.Session.Id"
+          data-confirm="@L["Biztosan azonnal és véglegesen törli a hitelesített fájlokat a szerverről?"]">
+        <button type="submit" class="ds-btn ds-btn-danger ds-icon-btn"
+                title="@L["Azonnali törlés"]" aria-label="@L["Azonnali törlés"]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+        </button>
+    </form>
+
+    @if (isExtension)
+    {
+        <a asp-page="/Extend" class="ds-btn ds-btn-secondary">← @L["Új PDF kiterjesztése"]</a>
+    }
+    else
+    {
+        <a asp-page="/Index" class="ds-btn ds-btn-secondary">← @L["Új dokumentumok hitelesítése"]</a>
+    }
+</div>

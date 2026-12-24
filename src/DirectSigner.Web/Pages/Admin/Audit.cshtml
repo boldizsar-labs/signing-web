@@ -1,0 +1,45 @@
+@page
+@model DirectSigner.Web.Pages.Admin.AuditModel
+@{
+    ViewData["Title"] = L["Admin – Auditnapló"];
+    ViewData["ActiveNav"] = "Admin";
+    ViewData["AdminTab"] = "Audit";
+}
+
+<h1 class="ds-page-title">@L["Adminisztráció"]</h1>
+<partial name="_AdminNav" />
+
+<form method="get" style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+    <input type="text" name="UserFilter" value="@Model.UserFilter" class="ds-input" style="max-width: 220px;" placeholder="@L["Felhasználónév szűrése"]" />
+    <input type="text" name="EventFilter" value="@Model.EventFilter" class="ds-input" style="max-width: 220px;" placeholder="@L["Esemény szűrése (pl. SIGNING)"]" />
+    <button type="submit" class="ds-btn ds-btn-secondary">@L["Szűrés"]</button>
+    <a asp-page="/Admin/Audit" class="ds-btn ds-btn-secondary">@L["Törlés"]</a>
+</form>
+
+<table class="ds-table">
+    <thead>
+        <tr>
+            <th>@L["Időpont"]</th>
+            <th>@L["Felhasználó"]</th>
+            <th>@L["Esemény"]</th>
+            <th>@L["Cél / Művelet"]</th>
+            <th>@L["Fájl SHA-256"]</th>
+            <th>@L["IP cím"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Entries)
+        {
+            <tr>
+                <td style="white-space: nowrap;">@e.Timestamp.LocalDateTime.ToString("yyyy.MM.dd HH:mm:ss")</td>
+                <td>@(e.UserName ?? "—")</td>
+                <td><span class="ds-badge ds-badge-gray">@e.EventType</span></td>
+                <td style="font-size: 0.84rem;">@(e.TargetInfo ?? "—")</td>
+                <td style="font-family: monospace; font-size: 0.78rem;">
+                    @(!string.IsNullOrEmpty(e.FileSha256) ? e.FileSha256[..Math.Min(16, e.FileSha256.Length)] + "…" : "—")
+                </td>
+                <td style="font-size: 0.82rem;">@(e.IpAddress ?? "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

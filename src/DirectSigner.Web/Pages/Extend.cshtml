@@ -1,0 +1,126 @@
+@page
+@model DirectSigner.Web.Pages.ExtendModel
+@{
+    ViewData["Title"] = L["Dokumentum kiterjesztése"];
+    ViewData["ActiveNav"] = "Extend";
+    string alertClass = Model.Inspection?.Indication switch
+    {
+        "TOTAL_PASSED" => "ds-alert-success",
+        "TOTAL_FAILED" => "ds-alert-danger",
+        _ => "ds-alert-warning"
+    };
+}
+
+<h1 class="ds-page-title">@L["Dokumentum kiterjesztése"]</h1>
+<p class="ds-page-subtitle">
+    @L["Töltsön fel egy már aláírt PDF-et, és emelje magasabb hosszú távú érvényességi szintre. A művelet nem ír alá, csak a szükséges DSS-adatokat és időbélyegeket adja hozzá a dokumentumhoz."]
+</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="ds-alert ds-alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.Inspection is null)
+{
+    <div class="ds-section" style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft);">
+        <form method="post" enctype="multipart/form-data" asp-page-handler="Inspect">
+            <div class="ds-field">
+                <label for="Document" class="ds-label">@L["Kiterjesztendő PDF"]</label>
+                <div class="ds-file-picker">
+                    <input asp-for="Document" type="file" class="ds-file-picker-input" accept=".pdf,application/pdf" />
+                    <label for="Document" class="ds-btn ds-btn-secondary ds-btn-sm">@L["Fájl kiválasztása"]</label>
+                    <span class="ds-file-picker-name" data-empty="@L["Nincs fájl kiválasztva"]">@L["Nincs fájl kiválasztva"]</span>
+                </div>
+                <div class="ds-file-meta">@L["Max. {0} MB. A fájlnak már tartalmaznia kell legalább egy aláírást.", Model.MaxFileSizeMb]</div>
+            </div>
+
+            <button type="submit" class="ds-btn ds-btn-primary">@L["Feltöltés és ellenőrzés"]</button>
+        </form>
+    </div>
+
+    <div class="ds-alert ds-alert-info" style="margin-top: 16px;">
+        <strong>@L["Mire jó a kiterjesztés?"]</strong>
+        @L["A B-T időbélyeget, a B-LT visszavonási adatokat, a B-LTA pedig archív időbélyeget ad a dokumentumhoz. A cél az, hogy az aláírás hosszú távon is ellenőrizhető maradjon."]
+    </div>
+}
+else
+{
+    <div class="ds-alert @alertClass">
+        <strong>@(Model.Inspection.Indication ?? L["Ismeretlen"])</strong>
+        • @L["{0} aláírás", Model.Inspection.SignatureCount]
+        @if (!string.IsNullOrWhiteSpace(Model.Inspection.DocumentName))
+        {
+            <span>• @Model.Inspection.DocumentName</span>
+        }
+    </div>
+
+    <div class="ds-section">
+        <h2 class="ds-card-title">@L["Jelenlegi aláírások"]</h2>
+        <div class="ds-file-list">
+            @foreach (var signature in Model.Inspection.Signatures)
+            {
+                string badgeClass = signature.Indication switch
+                {
+                    "TOTAL_PASSED" => "ds-badge-green",
+                    "TOTAL_FAILED" => "ds-badge-red",
+                    _ => "ds-badge-amber"
+                };
+
+                <div class="ds-file-row">
+                    <div class="ds-file-info">
+                        <span class="ds-badge @badgeClass">@(signature.Indication ?? "—")</span>
+                        <div>
+                            <div class="ds-file-name">@(signature.Format ?? "—")</div>
+                            <div class="ds-file-meta">@(signature.Signer?.Name ?? signature.Signer?.Subject ?? L["Ismeretlen aláíró"])</div>
+                            @if (signature.ExpiresAt.HasValue)
+                            {
+                                <div class="ds-file-meta">@L["Lejárat: {0}", signature.ExpiresAt.Value.LocalDateTime.ToString("yyyy.MM.dd")]</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="ds-section" style="padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft);">
+        <form method="post" asp-page-handler="Start">
+            <input type="hidden" asp-for="DraftSessionId" />
+
+            <div class="ds-field">
+                <label asp-for="TargetLevel" class="ds-label">@L["Célzott szint"]</label>
+                <select asp-for="TargetLevel" class="ds-select">
+                    <option value="b-t">@L["Időbélyeg (B-T)"]</option>
+                    <option value="b-lt">@L["Hosszú távú (B-LT)"]</option>
+                    <option value="b-lta">@L["Archív (B-LTA) – ajánlott"]</option>
+                </select>
+                <div class="ds-file-meta">
+                    @L["A kiterjesztés a PDF új revízióját hozza létre; az eredeti aláírások változatlanok maradnak."]
+                </div>
+            </div>
+
+            @if (Model.TsaProfiles.Count > 1)
+            {
+                <div class="ds-field">
+                    <label asp-for="TsaProfile" class="ds-label">@L["Időbélyeg-szolgáltató"]</label>
+                    <select asp-for="TsaProfile" class="ds-select">
+                        <option value="">@L["Alapértelmezett ({0})", Model.DefaultTsaProfile ?? ""]</option>
+                        @foreach (var profile in Model.TsaProfiles.Where(p => p != Model.DefaultTsaProfile))
+                        {
+                            <option value="@profile">@profile</option>
+                        }
+                    </select>
+                    <div class="ds-file-meta">
+                        @L["Az időbélyegeket ez a szolgáltató adja (B-LTA-nál az archív időbélyeget is)."]
+                    </div>
+                </div>
+            }
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <button type="submit" class="ds-btn ds-btn-primary">@L["Kiterjesztés indítása"]</button>
+                <a asp-page="/Extend" class="ds-btn ds-btn-secondary">@L["Másik PDF"]</a>
+            </div>
+        </form>
+    </div>
+}

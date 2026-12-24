@@ -1,0 +1,66 @@
+# sign-host: the browser reaches the app through Caddy (https://sign-host/direct-signer, proxy-net), the app calls
+# the sign-service on its own port (https://sign-host:8197). Settings and secrets: .env (copy .env.example).
+name: ss-direct-signer
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ss_direct_signer
+      POSTGRES_USER: ss_direct_signer
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ss_direct_signer -d ss_direct_signer"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+
+  direct-signer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ss-direct-signer:latest
+    # On sign-host the image comes from docker load, not from a build.
+    pull_policy: never
+    container_name: ss-direct-signer
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Public URL prefix behind Caddy (https://sign-host/direct-signer).
+      PathBase: "${APP_PATH_BASE:-/direct-signer}"
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=ss_direct_signer;Username=ss_direct_signer;Password=${DB_PASSWORD}"
+      # IP, not sign-host: inside containers that name resolves to ::1. The certificate has the IP in its SAN.
+      SignService__Url: "${SIGN_SERVICE_URL:-https://10.0.0.10:8197/}"
+      SignService__ApiKey: "${SIGN_SERVICE_API_KEY:?set SIGN_SERVICE_API_KEY in .env}"
+      SignService__TrustCertificatePath: "/app/config/sign-service.crt"
+      # Only Caddy (on proxy-net) may set X-Forwarded-For.
+      ForwardedHeaders__KnownNetworks: "${PROXY_NETWORK:-172.18.0.0/16}"
+      Storage__RootPath: "/app/data/storage"
+      Storage__MaxFileSizeMb: "${STORAGE_MAX_FILE_MB:-50}"
+      Storage__MaxFilesPerSession: "${STORAGE_MAX_FILES:-20}"
+      SeedAdmin__UserName: "${SEED_ADMIN_USER:-}"
+      SeedAdmin__Password: "${SEED_ADMIN_PASSWORD:-}"
+      SeedAdmin__FullName: "${SEED_ADMIN_NAME:-Rendszergazda}"
+    volumes:
+      - storage:/app/data/storage
+      - ./config:/app/config:ro
+      - ./downloads:/app/wwwroot/downloads:ro
+    networks:
+      - default
+      - proxy-net
+    mem_limit: 512m
+
+networks:
+  proxy-net:
+    external: true
+
+volumes:
+  pgdata:
+  storage:

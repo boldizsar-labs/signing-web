@@ -1,0 +1,1221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Hozzáférés megtagadva" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Hozzáférés megtagadva:" xml:space="preserve">
+    <value>Access denied:</value>
+  </data>
+  <data name="Nincs jogosultsága az oldal megtekintéséhez." xml:space="preserve">
+    <value>You are not allowed to view this page.</value>
+  </data>
+  <data name="Vissza a főoldalra" xml:space="preserve">
+    <value>Back to the home page</value>
+  </data>
+  <data name="Jelszócsere" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Első belépés vagy visszaállítás miatt a folytatáshoz meg kell adnia egy új, legalább 12 karakteres jelszót." xml:space="preserve">
+    <value>This is your first sign-in or your password was reset. To continue, set a new password of at least 12 characters.</value>
+  </data>
+  <data name="A jelszónak legalább 12 karakterből kell állnia, kis- és nagybetűvel, valamint számmal." xml:space="preserve">
+    <value>The password must be at least 12 characters long and contain lowercase and uppercase letters and a digit.</value>
+  </data>
+  <data name="Új jelszó mentése" xml:space="preserve">
+    <value>Save new password</value>
+  </data>
+  <data name="A jelszó sikeresen módosítva." xml:space="preserve">
+    <value>Your password has been changed.</value>
+  </data>
+  <data name="A jelenlegi jelszó hibás." xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="A jelszónak legalább 12 karakter hosszúnak kell lennie." xml:space="preserve">
+    <value>The password must be at least 12 characters long.</value>
+  </data>
+  <data name="A jelszónak tartalmaznia kell legalább egy számjegyet." xml:space="preserve">
+    <value>The password must contain at least one digit.</value>
+  </data>
+  <data name="A jelszónak tartalmaznia kell legalább egy kisbetűt." xml:space="preserve">
+    <value>The password must contain at least one lowercase letter.</value>
+  </data>
+  <data name="A jelszónak tartalmaznia kell legalább egy nagybetűt." xml:space="preserve">
+    <value>The password must contain at least one uppercase letter.</value>
+  </data>
+  <data name="A jelenlegi jelszó megadása kötelező." xml:space="preserve">
+    <value>Enter your current password.</value>
+  </data>
+  <data name="Jelenlegi jelszó" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Az új jelszó megadása kötelező." xml:space="preserve">
+    <value>Enter a new password.</value>
+  </data>
+  <data name="Az új jelszónak legalább 12 karakter hosszúnak kell lennie." xml:space="preserve">
+    <value>The new password must be at least 12 characters long.</value>
+  </data>
+  <data name="Új jelszó (min. 12 karakter)" xml:space="preserve">
+    <value>New password (min. 12 characters)</value>
+  </data>
+  <data name="A jelszó megerősítése kötelező." xml:space="preserve">
+    <value>Confirm the new password.</value>
+  </data>
+  <data name="A két jelszó nem egyezik." xml:space="preserve">
+    <value>The two passwords do not match.</value>
+  </data>
+  <data name="Új jelszó megerősítése" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="Bejelentkezés" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Lépjen be a Direct Signer dokumentumhitelesítő felületére." xml:space="preserve">
+    <value>Sign in to Direct Signer to sign and seal your documents.</value>
+  </data>
+  <data name="Belépés" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Elfelejtett jelszó esetén forduljon a rendszergazdához új ideiglenes jelszóért." xml:space="preserve">
+    <value>Forgot your password? Ask your administrator for a new temporary password.</value>
+  </data>
+  <data name="A felhasználói fiók le van tiltva." xml:space="preserve">
+    <value>This user account is disabled.</value>
+  </data>
+  <data name="Túl sok sikertelen próbálkozás miatt a fiók 15 percre zárolva lett." xml:space="preserve">
+    <value>Too many failed attempts. The account is locked for 15 minutes.</value>
+  </data>
+  <data name="Hibás felhasználónév vagy jelszó." xml:space="preserve">
+    <value>Incorrect user name or password.</value>
+  </data>
+  <data name="A felhasználónév megadása kötelező." xml:space="preserve">
+    <value>Enter your user name.</value>
+  </data>
+  <data name="Felhasználónév" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="A jelszó megadása kötelező." xml:space="preserve">
+    <value>Enter your password.</value>
+  </data>
+  <data name="Jelszó" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Kijelentkezés" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Admin – Auditnapló" xml:space="preserve">
+    <value>Admin - Audit log</value>
+  </data>
+  <data name="Adminisztráció" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Felhasználónév szűrése" xml:space="preserve">
+    <value>Filter by user name</value>
+  </data>
+  <data name="Esemény szűrése (pl. SIGNING)" xml:space="preserve">
+    <value>Filter by event (e.g. SIGNING)</value>
+  </data>
+  <data name="Szűrés" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Törlés" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Időpont" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Felhasználó" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Esemény" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Cél / Művelet" xml:space="preserve">
+    <value>Target / Action</value>
+  </data>
+  <data name="Fájl SHA-256" xml:space="preserve">
+    <value>File SHA-256</value>
+  </data>
+  <data name="IP cím" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="Felhasználó szerkesztése – {0}" xml:space="preserve">
+    <value>Edit user - {0}</value>
+  </data>
+  <data name="Felhasználó szerkesztése: {0}" xml:space="preserve">
+    <value>Edit user: {0}</value>
+  </data>
+  <data name="Aktív fiók (belépés engedélyezve)" xml:space="preserve">
+    <value>Active account (sign-in allowed)</value>
+  </data>
+  <data name="Személyes aláírás (helyi aláíró program)" xml:space="preserve">
+    <value>Personal signature (local signing app)</value>
+  </data>
+  <data name="pl. serialNumber:PNOHU-123456 vagy sha256:abcd..." xml:space="preserve">
+    <value>e.g. serialNumber:PNOHU-123456 or sha256:abcd...</value>
+  </data>
+  <data name="Engedélyezett elektronikus bélyegzők" xml:space="preserve">
+    <value>Allowed electronic seals</value>
+  </data>
+  <data name="Nem érhető el bélyegzőlista a sign-service-ből." xml:space="preserve">
+    <value>The seal list is not available from sign-service.</value>
+  </data>
+  <data name="(Rejtett)" xml:space="preserve">
+    <value>(Hidden)</value>
+  </data>
+  <data name="Módosítások mentése" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Vissza" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Ideiglenes jelszó beállítása (visszaállítás)" xml:space="preserve">
+    <value>Set a temporary password (reset)</value>
+  </data>
+  <data name="Új ideiglenes jelszó (min. 12 karakter)" xml:space="preserve">
+    <value>New temporary password (min. 12 characters)</value>
+  </data>
+  <data name="Jelszó visszaállítása" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Az azonosítónak 'serialNumber:' vagy 'sha256:' előtaggal kell kezdődnie." xml:space="preserve">
+    <value>The ID must start with 'serialNumber:' or 'sha256:'.</value>
+  </data>
+  <data name="Személyes aláíráshoz a várt aláíró azonosítója kötelező." xml:space="preserve">
+    <value>Personal signing requires the expected signer ID.</value>
+  </data>
+  <data name="A felhasználó adatai mentve." xml:space="preserve">
+    <value>The user has been saved.</value>
+  </data>
+  <data name="Az új ideiglenes jelszónak legalább 12 karakter hosszúnak kell lennie." xml:space="preserve">
+    <value>The new temporary password must be at least 12 characters long.</value>
+  </data>
+  <data name="Új ideiglenes jelszó beállítva {0} számára (következő belépéskor kötelező csere)." xml:space="preserve">
+    <value>A new temporary password has been set for {0} (must be changed at the next sign-in).</value>
+  </data>
+  <data name="A teljes név kötelező." xml:space="preserve">
+    <value>The full name is required.</value>
+  </data>
+  <data name="Teljes név" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Aktív fiók" xml:space="preserve">
+    <value>Active account</value>
+  </data>
+  <data name="Szerepkör" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Személyes aláírás engedélyezése" xml:space="preserve">
+    <value>Allow personal signing</value>
+  </data>
+  <data name="Várt aláíró azonosító (serialNumber:... vagy sha256:...)" xml:space="preserve">
+    <value>Expected signer ID (serialNumber:... or sha256:...)</value>
+  </data>
+  <data name="Admin – Beállítások" xml:space="preserve">
+    <value>Admin - Settings</value>
+  </data>
+  <data name="Szabványos hosszú távú (B-LT)" xml:space="preserve">
+    <value>Standard long-term (B-LT)</value>
+  </data>
+  <data name="Archív minőség (B-LTA)" xml:space="preserve">
+    <value>Archival (B-LTA)</value>
+  </data>
+  <data name="Kulcs alapértelmezettje" xml:space="preserve">
+    <value>Key default</value>
+  </data>
+  <data name="Sablon neve (üresen a kulcs alapértelmezettje)" xml:space="preserve">
+    <value>Template name (empty: the key's default)</value>
+  </data>
+  <data name="Beállítások mentése" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="Rendszerbeállítások mentve." xml:space="preserve">
+    <value>System settings saved.</value>
+  </data>
+  <data name="Alapértelmezett aláírási szint" xml:space="preserve">
+    <value>Default signature level</value>
+  </data>
+  <data name="1 és 365 nap közötti érték adható meg." xml:space="preserve">
+    <value>Enter a value between 1 and 365 days.</value>
+  </data>
+  <data name="„Hamarosan lejár” figyelmeztetés küszöbe (nap)" xml:space="preserve">
+    <value>&quot;Expires soon&quot; warning threshold (days)</value>
+  </data>
+  <data name="1 és 168 óra közötti érték adható meg." xml:space="preserve">
+    <value>Enter a value between 1 and 168 hours.</value>
+  </data>
+  <data name="Hitelesített fájlok tárolási ideje (óra)" xml:space="preserve">
+    <value>Retention of signed files (hours)</value>
+  </data>
+  <data name="Látható aláíráskép sablonja" xml:space="preserve">
+    <value>Visible signature template</value>
+  </data>
+  <data name="Helyi aláíró program letöltési URL (Súgó oldalhoz)" xml:space="preserve">
+    <value>Local signing app download URL (for the Help page)</value>
+  </data>
+  <data name="Admin – Bélyegzők" xml:space="preserve">
+    <value>Admin - Seals</value>
+  </data>
+  <data name="A sign-service szolgáltatásból beolvasott elektronikus bélyegzők és megjelenített nevük." xml:space="preserve">
+    <value>Electronic seals read from sign-service, with their display names.</value>
+  </data>
+  <data name="Lista frissítése" xml:space="preserve">
+    <value>Refresh list</value>
+  </data>
+  <data name="A sign-service nem érhető el." xml:space="preserve">
+    <value>sign-service is not reachable.</value>
+  </data>
+  <data name="Nem található szerveroldali bélyegzőkulcs a sign-service-ben." xml:space="preserve">
+    <value>sign-service has no server-side seal keys.</value>
+  </data>
+  <data name="Kulcsnév / Típus" xml:space="preserve">
+    <value>Key name / Type</value>
+  </data>
+  <data name="Megjelenített név" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="Tanúsítvány (commonName / szervezet)" xml:space="preserve">
+    <value>Certificate (common name / organization)</value>
+  </data>
+  <data name="Lejárat" xml:space="preserve">
+    <value>Expiry</value>
+  </data>
+  <data name="Elrejtve" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Bélyegzők mentése" xml:space="preserve">
+    <value>Save seals</value>
+  </data>
+  <data name="Kulcslista frissítve a hitelesítő szolgáltatásból." xml:space="preserve">
+    <value>Key list refreshed from the signing service.</value>
+  </data>
+  <data name="Bélyegző-beállítások mentve." xml:space="preserve">
+    <value>Seal settings saved.</value>
+  </data>
+  <data name="Admin – Felhasználók" xml:space="preserve">
+    <value>Admin - Users</value>
+  </data>
+  <data name="Új felhasználó létrehozása" xml:space="preserve">
+    <value>Create a new user</value>
+  </data>
+  <data name="pl. kovacs.janos" xml:space="preserve">
+    <value>e.g. jane.smith</value>
+  </data>
+  <data name="pl. Kovács János" xml:space="preserve">
+    <value>e.g. Jane Smith</value>
+  </data>
+  <data name="Min. 12 karakter (kis/nagybetű+szám)" xml:space="preserve">
+    <value>Min. 12 characters (lower/upper case + digit)</value>
+  </data>
+  <data name="Létrehozás" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Állapot" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Személyes aláírás" xml:space="preserve">
+    <value>Personal signature</value>
+  </data>
+  <data name="Bélyegzők" xml:space="preserve">
+    <value>Seals</value>
+  </data>
+  <data name="Letiltva" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Jelszócserére vár" xml:space="preserve">
+    <value>Password change pending</value>
+  </data>
+  <data name="Aktív" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Engedélyezve" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Nincs beállítva" xml:space="preserve">
+    <value>Not set up</value>
+  </data>
+  <data name="{0} db" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Szerkesztés" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="A felhasználó ({0}) létrejött. Első belépéskor jelszócsere szükséges." xml:space="preserve">
+    <value>User {0} has been created. A password change is required at the first sign-in.</value>
+  </data>
+  <data name="A felhasználónév kötelező." xml:space="preserve">
+    <value>The user name is required.</value>
+  </data>
+  <data name="Az ideiglenes jelszó kötelező." xml:space="preserve">
+    <value>The temporary password is required.</value>
+  </data>
+  <data name="Az ideiglenes jelszónak legalább 12 karakter hosszúnak kell lennie." xml:space="preserve">
+    <value>The temporary password must be at least 12 characters long.</value>
+  </data>
+  <data name="Ideiglenes jelszó" xml:space="preserve">
+    <value>Temporary password</value>
+  </data>
+  <data name="Felhasználók" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Beállítások" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Auditnapló" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="Hiba történt" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Váratlan hiba történt a kérés feldolgozása közben." xml:space="preserve">
+    <value>An unexpected error occurred while processing the request.</value>
+  </data>
+  <data name="Kérés azonosító:" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Dokumentum kiterjesztése" xml:space="preserve">
+    <value>Extend a document</value>
+  </data>
+  <data name="Töltsön fel egy már aláírt PDF-et, és emelje magasabb hosszú távú érvényességi szintre. A művelet nem ír alá, csak a szükséges DSS-adatokat és időbélyegeket adja hozzá a dokumentumhoz." xml:space="preserve">
+    <value>Upload a signed PDF and raise it to a higher long-term validation level. Nothing is signed: only the DSS data and timestamps are added to the document.</value>
+  </data>
+  <data name="Kiterjesztendő PDF" xml:space="preserve">
+    <value>PDF to extend</value>
+  </data>
+  <data name="Max. {0} MB. A fájlnak már tartalmaznia kell legalább egy aláírást." xml:space="preserve">
+    <value>Max. {0} MB. The file must already contain at least one signature.</value>
+  </data>
+  <data name="Feltöltés és ellenőrzés" xml:space="preserve">
+    <value>Upload and check</value>
+  </data>
+  <data name="Mire jó a kiterjesztés?" xml:space="preserve">
+    <value>Why extend?</value>
+  </data>
+  <data name="A B-T időbélyeget, a B-LT visszavonási adatokat, a B-LTA pedig archív időbélyeget ad a dokumentumhoz. A cél az, hogy az aláírás hosszú távon is ellenőrizhető maradjon." xml:space="preserve">
+    <value>B-T adds a timestamp, B-LT adds revocation data and B-LTA adds an archive timestamp, so the signature stays verifiable in the long term.</value>
+  </data>
+  <data name="Ismeretlen" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="{0} aláírás" xml:space="preserve">
+    <value>{0} signature(s)</value>
+  </data>
+  <data name="Jelenlegi aláírások" xml:space="preserve">
+    <value>Current signatures</value>
+  </data>
+  <data name="Ismeretlen aláíró" xml:space="preserve">
+    <value>Unknown signer</value>
+  </data>
+  <data name="Lejárat: {0}" xml:space="preserve">
+    <value>Expires: {0}</value>
+  </data>
+  <data name="Célzott szint" xml:space="preserve">
+    <value>Target level</value>
+  </data>
+  <data name="Időbélyeg (B-T)" xml:space="preserve">
+    <value>Timestamp (B-T)</value>
+  </data>
+  <data name="Hosszú távú (B-LT)" xml:space="preserve">
+    <value>Long-term (B-LT)</value>
+  </data>
+  <data name="Archív (B-LTA) – ajánlott" xml:space="preserve">
+    <value>Archival (B-LTA) - recommended</value>
+  </data>
+  <data name="A kiterjesztés a PDF új revízióját hozza létre; az eredeti aláírások változatlanok maradnak." xml:space="preserve">
+    <value>The extension adds a new revision to the PDF; the original signatures stay unchanged.</value>
+  </data>
+  <data name="Időbélyeg-szolgáltató" xml:space="preserve">
+    <value>Timestamp provider</value>
+  </data>
+  <data name="Alapértelmezett ({0})" xml:space="preserve">
+    <value>Default ({0})</value>
+  </data>
+  <data name="Az időbélyegeket ez a szolgáltató adja (B-LTA-nál az archív időbélyeget is)." xml:space="preserve">
+    <value>This provider issues the timestamps (for B-LTA, the archive timestamp too).</value>
+  </data>
+  <data name="Kiterjesztés indítása" xml:space="preserve">
+    <value>Start extension</value>
+  </data>
+  <data name="Másik PDF" xml:space="preserve">
+    <value>Another PDF</value>
+  </data>
+  <data name="Válasszon ki egy kiterjesztendő PDF-et." xml:space="preserve">
+    <value>Select a PDF to extend.</value>
+  </data>
+  <data name="A fájl legfeljebb {0} MB lehet." xml:space="preserve">
+    <value>The file can be at most {0} MB.</value>
+  </data>
+  <data name="A feltöltött PDF nem tartalmaz aláírást, ezért nincs mit kiterjeszteni." xml:space="preserve">
+    <value>The uploaded PDF has no signature, so there is nothing to extend.</value>
+  </data>
+  <data name="A dokumentum ellenőrzése nem sikerült: {0}" xml:space="preserve">
+    <value>The document check failed: {0}</value>
+  </data>
+  <data name="A hitelesítő szolgáltatás nem érhető el." xml:space="preserve">
+    <value>The signing service is not reachable.</value>
+  </data>
+  <data name="A dokumentum ellenőrzése időtúllépés miatt megszakadt." xml:space="preserve">
+    <value>The document check timed out.</value>
+  </data>
+  <data name="Nincs előkészített dokumentum; töltse fel újra a PDF-et." xml:space="preserve">
+    <value>No document is prepared; upload the PDF again.</value>
+  </data>
+  <data name="A választott időbélyeg-szolgáltató nem érhető el; töltse fel újra a PDF-et." xml:space="preserve">
+    <value>The selected timestamp provider is not available; upload the PDF again.</value>
+  </data>
+  <data name="A kiterjesztés indítása nem sikerült: {0}" xml:space="preserve">
+    <value>The extension could not be started: {0}</value>
+  </data>
+  <data name="A kiterjesztés indítása időtúllépés miatt megszakadt." xml:space="preserve">
+    <value>Starting the extension timed out.</value>
+  </data>
+  <data name="Súgó és helyi aláíró beállítása" xml:space="preserve">
+    <value>Help and local signer setup</value>
+  </data>
+  <data name="Súgó / Helyi aláíró program beállítása" xml:space="preserve">
+    <value>Help / Local signing app setup</value>
+  </data>
+  <data name="A személyes minősített aláíráshoz szükséges egyszeri lépések a saját számítógépén." xml:space="preserve">
+    <value>One-time steps on your own computer for personal qualified signatures.</value>
+  </data>
+  <data name="1. Telepítési lépések" xml:space="preserve">
+    <value>1. Installation</value>
+  </data>
+  <data name="Telepítse az aláíróeszköz meghajtóprogramját (kártyaolvasó middleware vagy" xml:space="preserve">
+    <value>Install the driver of your signing device (smart card middleware, or</value>
+  </data>
+  <data name="mTKSZ esetén)." xml:space="preserve">
+    <value>for mTKSZ).</value>
+  </data>
+  <data name="Telepítse a helyi aláíró programot (rendszergazdai jog nélkül regisztrálja a" xml:space="preserve">
+    <value>Install the local signing app (it registers the</value>
+  </data>
+  <data name="hivatkozást)." xml:space="preserve">
+    <value>link handler without admin rights).</value>
+  </data>
+  <data name="Győződjön meg róla, hogy a rendszergazda rögzítette az Ön felhasználói fiókjához a tanúsítvány-azonosítót." xml:space="preserve">
+    <value>Make sure your administrator has recorded your certificate ID on your user account.</value>
+  </data>
+  <data name="Helyi aláíró program letöltése" xml:space="preserve">
+    <value>Download the local signing app</value>
+  </data>
+  <data name="A telepítő letöltési hivatkozása még nincs beállítva az Admin felületen." xml:space="preserve">
+    <value>The installer download link is not set yet on the Admin page.</value>
+  </data>
+  <data name="2. Kapcsolat és aláírás próbája" xml:space="preserve">
+    <value>2. Test the connection and signing</value>
+  </data>
+  <data name="Rögzített várt aláíró azonosító:" xml:space="preserve">
+    <value>Recorded expected signer ID:</value>
+  </data>
+  <data name="A „Próba” egy apró teszt PDF-fel elindítja a helyi aláírót. A próba eredménye nem kerül az Előzményekbe, és azonnal törlődik." xml:space="preserve">
+    <value>&quot;Test&quot; starts the local signer with a tiny test PDF. The result is not added to History and is deleted right away.</value>
+  </data>
+  <data name="Próba indítása" xml:space="preserve">
+    <value>Start test</value>
+  </data>
+  <data name="Az Ön fiókjához jelenleg nincs engedélyezve a személyes aláírás vagy hiányzik a tanúsítvány-azonosító. Forduljon a rendszergazdához." xml:space="preserve">
+    <value>Personal signing is not enabled for your account, or the certificate ID is missing. Contact your administrator.</value>
+  </data>
+  <data name="Előzmények" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Az elmúlt 24 órában indított hitelesítési menetei. A lejárat után a fájlok automatikusan törlődnek." xml:space="preserve">
+    <value>Your signing sessions from the last 24 hours. Files are deleted automatically when they expire.</value>
+  </data>
+  <data name="Még nincs aktív hitelesítési előzménye." xml:space="preserve">
+    <value>You have no active signing history yet.</value>
+  </data>
+  <data name="Dokumentumok hitelesítése" xml:space="preserve">
+    <value>Sign documents</value>
+  </data>
+  <data name="Művelet / Mód" xml:space="preserve">
+    <value>Action / Mode</value>
+  </data>
+  <data name="Fájlok" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Hátralévő idő" xml:space="preserve">
+    <value>Time left</value>
+  </data>
+  <data name="Műveletek" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Kiterjesztés" xml:space="preserve">
+    <value>Extension</value>
+  </data>
+  <data name="Cél: {0}" xml:space="preserve">
+    <value>Target: {0}</value>
+  </data>
+  <data name="({0} fájl)" xml:space="preserve">
+    <value>({0} file(s))</value>
+  </data>
+  <data name="Megnyitás" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Összes letöltése ZIP-ben" xml:space="preserve">
+    <value>Download all as ZIP</value>
+  </data>
+  <data name="Biztosan azonnal törli ezt a menetet?" xml:space="preserve">
+    <value>Delete this session now?</value>
+  </data>
+  <data name="Azonnali törlés" xml:space="preserve">
+    <value>Delete now</value>
+  </data>
+  <data name="A menet és fájljai azonnal törlésre kerültek." xml:space="preserve">
+    <value>The session and its files have been deleted.</value>
+  </data>
+  <data name="Töltse fel a dokumentumokat, válassza ki a hitelesítési módot és indítsa el a folyamatot." xml:space="preserve">
+    <value>Upload your documents, choose how to sign them and start.</value>
+  </data>
+  <data name="Hitelesítő szolgáltatás nem elérhető:" xml:space="preserve">
+    <value>Signing service unavailable:</value>
+  </data>
+  <data name="Ellenőrizze a sign-service kapcsolatot." xml:space="preserve">
+    <value>Check the connection to sign-service.</value>
+  </data>
+  <data name="Dokumentumok feltöltése" xml:space="preserve">
+    <value>Upload documents</value>
+  </data>
+  <data name="Húzza ide a fájlokat, vagy böngésszen a számítógépéről" xml:space="preserve">
+    <value>Drop files here, or browse your computer</value>
+  </data>
+  <data name="Támogatott formátumok: PDF és egyéb fájlok • Max. {0} MB (legfeljebb {1} fájl)" xml:space="preserve">
+    <value>Supported: PDF and other files • Max. {0} MB (up to {1} files)</value>
+  </data>
+  <data name="Egyéb" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Eltávolítás" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Hitelesítési mód" xml:space="preserve">
+    <value>Signing mode</value>
+  </data>
+  <data name="A felhasználó saját nevében, természetes személyként ír alá" xml:space="preserve">
+    <value>You sign in your own name, as a natural person</value>
+  </data>
+  <data name="Természetes személyként, saját névre szóló minősített aláírással" xml:space="preserve">
+    <value>As a natural person, with a qualified signature in your own name</value>
+  </data>
+  <data name="Nincs engedélyezve vagy hiányzik a tanúsítvány-azonosító (Admin beállítás szükséges)." xml:space="preserve">
+    <value>Not enabled, or the certificate ID is missing (admin setup required).</value>
+  </data>
+  <data name="Céges bélyegző elhelyezése" xml:space="preserve">
+    <value>Apply a company seal</value>
+  </data>
+  <data name="Elektronikus bélyegzés" xml:space="preserve">
+    <value>Electronic seal</value>
+  </data>
+  <data name="Szervezet / cég nevében történő hitelesítés" xml:space="preserve">
+    <value>Seal on behalf of an organization</value>
+  </data>
+  <data name="Válasszon elektronikus bélyegzőt" xml:space="preserve">
+    <value>Choose an electronic seal</value>
+  </data>
+  <data name="Önnek jelenleg nincs engedélyezett elektronikus bélyegzője. Forduljon a rendszergazdához." xml:space="preserve">
+    <value>You have no electronic seals allowed. Contact your administrator.</value>
+  </data>
+  <data name="Válasszon bélyegzőt..." xml:space="preserve">
+    <value>Choose a seal...</value>
+  </data>
+  <data name="Lejárt: {0}" xml:space="preserve">
+    <value>Expired: {0}</value>
+  </data>
+  <data name="⚠ Hamarosan lejár: {0}-ig" xml:space="preserve">
+    <value>⚠ Expires soon: until {0}</value>
+  </data>
+  <data name="Érvényes: {0}-ig" xml:space="preserve">
+    <value>Valid until {0}</value>
+  </data>
+  <data name="Keresés név vagy szervezet szerint..." xml:space="preserve">
+    <value>Search by name or organization...</value>
+  </data>
+  <data name="Érvényes" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="Több nem PDF fájl csomagolása (ASiC-E)" xml:space="preserve">
+    <value>Packaging of non-PDF files (ASiC-E)</value>
+  </data>
+  <data name="Közös konténerbe" xml:space="preserve">
+    <value>One shared container</value>
+  </data>
+  <data name="Egy közös ASiC-E konténer, egyetlen hitelesítéssel az összes nem PDF fájlon" xml:space="preserve">
+    <value>One ASiC-E container with a single signature over all non-PDF files</value>
+  </data>
+  <data name="Fájlonként külön konténerbe" xml:space="preserve">
+    <value>One container per file</value>
+  </data>
+  <data name="Minden nem PDF fájl saját, külön ASiC-E konténert kap" xml:space="preserve">
+    <value>Each non-PDF file gets its own ASiC-E container</value>
+  </data>
+  <data name="Hitelesítési záradék hozzáadása" xml:space="preserve">
+    <value>Add a certification clause</value>
+  </data>
+  <data name="Alapértelmezésben nincs záradék. Kapcsolja be, ha szükséges." xml:space="preserve">
+    <value>No clause by default. Turn it on if needed.</value>
+  </data>
+  <data name="Pl. Hiteles másolat. Készítette: ..." xml:space="preserve">
+    <value>E.g. Certified copy. Prepared by: ...</value>
+  </data>
+  <data name="Legfeljebb 4000 karakter." xml:space="preserve">
+    <value>Up to 4000 characters.</value>
+  </data>
+  <data name="Megjegyzés (gemkapocs) – aláírt PDF-hez is" xml:space="preserve">
+    <value>Annotation (paperclip), also for signed PDFs</value>
+  </data>
+  <data name="Csatolmány – új PDF-hez" xml:space="preserve">
+    <value>Attachment, for new PDFs</value>
+  </data>
+  <data name="Aláírási szint" xml:space="preserve">
+    <value>Signature level</value>
+  </data>
+  <data name="Szabványos hosszú távú (B-LT) – ajánlott" xml:space="preserve">
+    <value>Standard long-term (B-LT), recommended</value>
+  </data>
+  <data name="Archív minőség (B-LTA) – időbélyeggel megújítható" xml:space="preserve">
+    <value>Archival (B-LTA), renewable with timestamps</value>
+  </data>
+  <data name="Látható hitelesítési kép elhelyezése a dokumentumon" xml:space="preserve">
+    <value>Add a visible signature image to the document</value>
+  </data>
+  <data name="Megjeleníti az aláírás vagy bélyegző vizuális képét a PDF-en." xml:space="preserve">
+    <value>Shows an image of the signature or seal on the PDF.</value>
+  </data>
+  <data name="Dokumentumok hitelesítése ({0} db)" xml:space="preserve">
+    <value>Sign documents ({0})</value>
+  </data>
+  <data name="Mégse" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="A dokumentumok titkosított kapcsolaton keresztül kerülnek feldolgozásra." xml:space="preserve">
+    <value>Documents are processed over an encrypted connection.</value>
+  </data>
+  <data name="Hitelesítési záradék" xml:space="preserve">
+    <value>Certification clause</value>
+  </data>
+  <data name="Záradék fájlneve" xml:space="preserve">
+    <value>Clause file name</value>
+  </data>
+  <data name="Záradék elhelyezése" xml:space="preserve">
+    <value>Clause placement</value>
+  </data>
+  <data name="Kiterjesztés eredménye" xml:space="preserve">
+    <value>Extension result</value>
+  </data>
+  <data name="Hitelesítés eredménye" xml:space="preserve">
+    <value>Signing result</value>
+  </data>
+  <data name="Kiterjesztve" xml:space="preserve">
+    <value>Extended</value>
+  </data>
+  <data name="Aláírva" xml:space="preserve">
+    <value>Signed</value>
+  </data>
+  <data name="Bélyegzővel ellátva" xml:space="preserve">
+    <value>Sealed</value>
+  </data>
+  <data name="Sikeres kiterjesztés!" xml:space="preserve">
+    <value>Extension complete!</value>
+  </data>
+  <data name="Sikeres hitelesítés!" xml:space="preserve">
+    <value>Signing complete!</value>
+  </data>
+  <data name="Célzott szint: {0}" xml:space="preserve">
+    <value>Target level: {0}</value>
+  </data>
+  <data name="Felhasznált tanúsítvány / mód: {0} ({1})" xml:space="preserve">
+    <value>Certificate / mode used: {0} ({1})</value>
+  </data>
+  <data name="Sikertelen kiterjesztés:" xml:space="preserve">
+    <value>Extension failed:</value>
+  </data>
+  <data name="Sikertelen hitelesítés:" xml:space="preserve">
+    <value>Signing failed:</value>
+  </data>
+  <data name="A PDF kiterjesztése meghiúsult." xml:space="preserve">
+    <value>The PDF could not be extended.</value>
+  </data>
+  <data name="A dokumentumok hitelesítése meghiúsult." xml:space="preserve">
+    <value>The documents could not be signed.</value>
+  </data>
+  <data name="Részleges siker:" xml:space="preserve">
+    <value>Partial success:</value>
+  </data>
+  <data name="Egyes dokumentumok feldolgozása sikeres volt, mások hibával zárultak." xml:space="preserve">
+    <value>Some documents were processed, others failed.</value>
+  </data>
+  <data name="Feldolgozás késleltetve:" xml:space="preserve">
+    <value>Processing delayed:</value>
+  </data>
+  <data name="A feladat a háttérben fut tovább, az elkészült fájlok az Előzmények menüpontban jelennek meg." xml:space="preserve">
+    <value>The job keeps running in the background; finished files will appear under History.</value>
+  </data>
+  <data name="Kiterjesztett dokumentum" xml:space="preserve">
+    <value>Extended document</value>
+  </data>
+  <data name="Hitelesített dokumentumok" xml:space="preserve">
+    <value>Signed documents</value>
+  </data>
+  <data name="A fájlok biztonsági okokból" xml:space="preserve">
+    <value>For security, the files are deleted from the server automatically</value>
+  </data>
+  <data name="{0} órán belül" xml:space="preserve">
+    <value>within {0} hours</value>
+  </data>
+  <data name="automatikusan törlődnek a szerverről" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="(hátralévő idő: {0})" xml:space="preserve">
+    <value>(time left: {0})</value>
+  </data>
+  <data name="Sikertelen" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Függőben" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Tartalom:" xml:space="preserve">
+    <value>Contents:</value>
+  </data>
+  <data name="Letöltés" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Összes letöltése (.zip)" xml:space="preserve">
+    <value>Download all (.zip)</value>
+  </data>
+  <data name="Biztosan azonnal és véglegesen törli a hitelesített fájlokat a szerverről?" xml:space="preserve">
+    <value>Delete the signed files from the server now, permanently?</value>
+  </data>
+  <data name="Új PDF kiterjesztése" xml:space="preserve">
+    <value>Extend another PDF</value>
+  </data>
+  <data name="Új dokumentumok hitelesítése" xml:space="preserve">
+    <value>Sign new documents</value>
+  </data>
+  <data name="A hitelesített dokumentumok azonnal törlésre kerültek." xml:space="preserve">
+    <value>The signed documents have been deleted.</value>
+  </data>
+  <data name="Kiterjesztés folyamatban" xml:space="preserve">
+    <value>Extension in progress</value>
+  </data>
+  <data name="Személyes aláírás próbája" xml:space="preserve">
+    <value>Personal signature test</value>
+  </data>
+  <data name="Hitelesítés folyamatban" xml:space="preserve">
+    <value>Signing in progress</value>
+  </data>
+  <data name="Művelet:" xml:space="preserve">
+    <value>Action:</value>
+  </data>
+  <data name="Mód:" xml:space="preserve">
+    <value>Mode:</value>
+  </data>
+  <data name="Szint:" xml:space="preserve">
+    <value>Level:</value>
+  </data>
+  <data name="Az aláírás még nem indult el ({0} / {1}. lépés). Kattintson az „Aláírás indítása” gombra a helyi aláíró program megnyitásához." xml:space="preserve">
+    <value>Signing has not started yet (step {0} of {1}). Click &quot;Start signing&quot; to open the local signing app.</value>
+  </data>
+  <data name="Az időbélyeg- vagy visszavonási szolgáltatás jelenleg késik. A hitelesítés a háttérben lefut, az eredmény az Előzményekben fog megjelenni." xml:space="preserve">
+    <value>The timestamp or revocation service is slow right now. Signing will finish in the background and the result will appear under History.</value>
+  </data>
+  <data name="Sikeres próba!" xml:space="preserve">
+    <value>Test passed!</value>
+  </data>
+  <data name="A helyi aláíró program és a tanúsítvány megfelelően működik." xml:space="preserve">
+    <value>The local signing app and your certificate work.</value>
+  </data>
+  <data name="Sikertelen próba:" xml:space="preserve">
+    <value>Test failed:</value>
+  </data>
+  <data name="A próba meghiúsult." xml:space="preserve">
+    <value>The test failed.</value>
+  </data>
+  <data name="A kiterjesztés folyamatban van, kérjük várjon..." xml:space="preserve">
+    <value>Extension in progress, please wait...</value>
+  </data>
+  <data name="Feldolgozás alatt, kérjük várjon..." xml:space="preserve">
+    <value>Processing, please wait...</value>
+  </data>
+  <data name="Helyi aláírás indítása" xml:space="preserve">
+    <value>Start local signing</value>
+  </data>
+  <data name=". lépés" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Kattintson az „Aláírás indítása” gombra a helyi aláíró program megnyitásához. A program a várt aláíróhoz tartozó tanúsítványt automatikusan kiválasztja; ha több egyező van, választania kell. A PIN-kódot a kártya szoftvere, mTKSZ esetén a telefonos alkalmazás kéri." xml:space="preserve">
+    <value>Click &quot;Start signing&quot; to open the local signing app. It picks the certificate of the expected signer automatically; if several match, you choose one. The PIN is requested by the card software, or by the phone app for mTKSZ.</value>
+  </data>
+  <data name="Aláírás indítása" xml:space="preserve">
+    <value>Start signing</value>
+  </data>
+  <data name="Link újrakérése" xml:space="preserve">
+    <value>Request a new link</value>
+  </data>
+  <data name="Megszakítás" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Az aláírási link lejárt vagy memóriából törlődött. Kattintson a „Link újrakérése” gombra." xml:space="preserve">
+    <value>The signing link has expired or is no longer available. Click &quot;Request a new link&quot;.</value>
+  </data>
+  <data name="Tovább az Előzményekhez" xml:space="preserve">
+    <value>Go to History</value>
+  </data>
+  <data name="Vissza a Súgó / Beállítás oldalra" xml:space="preserve">
+    <value>Back to Help / Setup</value>
+  </data>
+  <data name="Dokumentumok állapota" xml:space="preserve">
+    <value>Document status</value>
+  </data>
+  <data name="A hitelesítési folyamat megszakítva." xml:space="preserve">
+    <value>Signing has been cancelled.</value>
+  </data>
+  <data name="Hitelesítő" xml:space="preserve">
+    <value>Signer</value>
+  </data>
+  <data name="Fő navigáció" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Hitelesítés" xml:space="preserve">
+    <value>Sign</value>
+  </data>
+  <data name="Ellenőrzés" xml:space="preserve">
+    <value>Validate</value>
+  </data>
+  <data name="Súgó / Beállítás" xml:space="preserve">
+    <value>Help / Setup</value>
+  </data>
+  <data name="Nyelv" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Dokumentum ellenőrzése" xml:space="preserve">
+    <value>Validate a document</value>
+  </data>
+  <data name="Töltsön fel egy már hitelesített PDF-et, ASiC-E-t vagy más aláírt dokumentumot. Az ellenőrzést a sign-service végzi a saját bizalmi beállításaival." xml:space="preserve">
+    <value>Upload a signed PDF, ASiC-E or other signed document. sign-service validates it with its own trust settings.</value>
+  </data>
+  <data name="Egyszerű eredmény" xml:space="preserve">
+    <value>Simple result</value>
+  </data>
+  <data name="Részletes report (DSS XML)" xml:space="preserve">
+    <value>Detailed report (DSS XML)</value>
+  </data>
+  <data name="Ellenőrzés ideje:" xml:space="preserve">
+    <value>Validation time:</value>
+  </data>
+  <data name="offline ellenőrzés" xml:space="preserve">
+    <value>offline validation</value>
+  </data>
+  <data name="szabálykészlet:" xml:space="preserve">
+    <value>policy:</value>
+  </data>
+  <data name="A dokumentumban nem található aláírás." xml:space="preserve">
+    <value>No signature found in the document.</value>
+  </data>
+  <data name="Aláírás" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="Aláíró" xml:space="preserve">
+    <value>Signer</value>
+  </data>
+  <data name="Idő" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Lejár: {0}" xml:space="preserve">
+    <value>Expires: {0}</value>
+  </data>
+  <data name="Az aláírás a teljes dokumentumra kiterjed:" xml:space="preserve">
+    <value>Signature covers the whole document:</value>
+  </data>
+  <data name="igen" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="nem" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Az aláírás után további revízió történt (pl. újabb aláírás); ez önmagában nem teszi érvénytelenné az aláírást." xml:space="preserve">
+    <value>The document has later revisions (e.g. another signature); this alone does not invalidate the signature.</value>
+  </data>
+  <data name="A dokumentum az aláírás után módosult." xml:space="preserve">
+    <value>The document was modified after signing.</value>
+  </data>
+  <data name="Aláírt fájlok:" xml:space="preserve">
+    <value>Signed files:</value>
+  </data>
+  <data name="Részletes DSS report" xml:space="preserve">
+    <value>Detailed DSS report</value>
+  </data>
+  <data name="A sign-service által visszaadott XML jelentés." xml:space="preserve">
+    <value>The XML report returned by sign-service.</value>
+  </data>
+  <data name="Válasszon ki egy ellenőrizendő fájlt." xml:space="preserve">
+    <value>Select a file to validate.</value>
+  </data>
+  <data name="A hitelesítő szolgáltatás hibát adott: {0}" xml:space="preserve">
+    <value>The signing service returned an error: {0}</value>
+  </data>
+  <data name="Az ellenőrzés időtúllépés miatt megszakadt." xml:space="preserve">
+    <value>Validation timed out.</value>
+  </data>
+  <data name="Ellenőrizendő dokumentum" xml:space="preserve">
+    <value>Document to validate</value>
+  </data>
+  <data name="Eredmény típusa" xml:space="preserve">
+    <value>Result type</value>
+  </data>
+  <data name="Érvénytelen biztonsági token. Frissítse az oldalt." xml:space="preserve">
+    <value>Invalid security token. Reload the page.</value>
+  </data>
+  <data name="Multipart form kérés szükséges." xml:space="preserve">
+    <value>A multipart form request is required.</value>
+  </data>
+  <data name="Nem érkezett fájl." xml:space="preserve">
+    <value>No file received.</value>
+  </data>
+  <data name="A piszkozat menet nem található." xml:space="preserve">
+    <value>Draft session not found.</value>
+  </data>
+  <data name="Egy menetben legfeljebb {0} fájl tölthető fel." xml:space="preserve">
+    <value>At most {0} files can be uploaded in one session.</value>
+  </data>
+  <data name="A fájl már nem érhető el vagy lejárt." xml:space="preserve">
+    <value>The file is no longer available or has expired.</value>
+  </data>
+  <data name="A fájl mérete meghaladja a(z) {0} MB korlátot." xml:space="preserve">
+    <value>The file exceeds the {0} MB limit.</value>
+  </data>
+  <data name="Üres (0 bájtos) fájl nem tölthető fel." xml:space="preserve">
+    <value>Empty (0 byte) files cannot be uploaded.</value>
+  </data>
+  <data name="A(z) „{0}” fájl kiterjesztése .pdf, de a tartalma nem érvényes PDF dokumentum." xml:space="preserve">
+    <value>&quot;{0}&quot; has a .pdf extension but is not a valid PDF document.</value>
+  </data>
+  <data name="A hitelesítő szolgáltatás jelenleg nem érhető el." xml:space="preserve">
+    <value>The signing service is currently unavailable.</value>
+  </data>
+  <data name="Üres válasz érkezett a hitelesítő szolgáltatástól." xml:space="preserve">
+    <value>The signing service returned an empty response.</value>
+  </data>
+  <data name="Piszkozat" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Feldolgozás alatt" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Helyi aláírásra vár" xml:space="preserve">
+    <value>Waiting for local signing</value>
+  </data>
+  <data name="Háttérben várakozik" xml:space="preserve">
+    <value>Waiting in background</value>
+  </data>
+  <data name="Sikeres" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
+  <data name="Részleges siker" xml:space="preserve">
+    <value>Partial success</value>
+  </data>
+  <data name="Megszakítva" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Lejárt" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="{0} óra {1} perc" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="{0} perc" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="A hitelesítés sikertelen volt." xml:space="preserve">
+    <value>Signing failed.</value>
+  </data>
+  <data name="A jóváhagyás elutasítva a helyi aláíró programban." xml:space="preserve">
+    <value>Approval was rejected in the local signing app.</value>
+  </data>
+  <data name="A jóváhagyási időkorlát lejárt. A folyamat újraindítható." xml:space="preserve">
+    <value>The approval time limit expired. You can start again.</value>
+  </data>
+  <data name="Nem a felhasználóhoz rögzített tanúsítvánnyal történt az aláírási kísérlet." xml:space="preserve">
+    <value>The signing attempt used a certificate other than the one recorded for the user.</value>
+  </data>
+  <data name="Hitelesítési hiba: {0}" xml:space="preserve">
+    <value>Signing error: {0}</value>
+  </data>
+  <data name="A hitelesítési menet nem található." xml:space="preserve">
+    <value>Signing session not found.</value>
+  </data>
+  <data name="Ez a menet nem aláírási művelet." xml:space="preserve">
+    <value>This session is not a signing operation.</value>
+  </data>
+  <data name="Ez a menet már elindításra került." xml:space="preserve">
+    <value>This session has already been started.</value>
+  </data>
+  <data name="Legalább egy dokumentum feltöltése szükséges." xml:space="preserve">
+    <value>Upload at least one document.</value>
+  </data>
+  <data name="A személyes aláírás nincs engedélyezve vagy hiányzik a várt aláíró azonosítója." xml:space="preserve">
+    <value>Personal signing is not enabled, or the expected signer ID is missing.</value>
+  </data>
+  <data name="A hitelesítő szolgáltatásban nincs konfigurálva kliensoldali személyes kulcs." xml:space="preserve">
+    <value>No client-side personal key is configured in the signing service.</value>
+  </data>
+  <data name="Válasszon elektronikus bélyegzőt." xml:space="preserve">
+    <value>Choose an electronic seal.</value>
+  </data>
+  <data name="A kiválasztott bélyegző használata nincs engedélyezve az Ön számára." xml:space="preserve">
+    <value>You are not allowed to use the selected seal.</value>
+  </data>
+  <data name="A kiválasztott bélyegző nem elérhető." xml:space="preserve">
+    <value>The selected seal is not available.</value>
+  </data>
+  <data name="A kiválasztott bélyegző tanúsítványa lejárt." xml:space="preserve">
+    <value>The certificate of the selected seal has expired.</value>
+  </data>
+  <data name="A hitelesítési záradék legfeljebb {0} KB lehet." xml:space="preserve">
+    <value>The certification clause can be at most {0} KB.</value>
+  </data>
+  <data name="A személyes aláírás nincs engedélyezve az Ön fiókjához." xml:space="preserve">
+    <value>Personal signing is not enabled for your account.</value>
+  </data>
+  <data name="Nincs konfigurálva személyes aláíró kulcs a hitelesítő szolgáltatásban." xml:space="preserve">
+    <value>No personal signing key is configured in the signing service.</value>
+  </data>
+  <data name="A kiterjesztéshez érvényes PDF szükséges." xml:space="preserve">
+    <value>Extension needs a valid PDF.</value>
+  </data>
+  <data name="A kiterjesztési menet nem található." xml:space="preserve">
+    <value>Extension session not found.</value>
+  </data>
+  <data name="Ez a menet nem kiterjesztési művelet." xml:space="preserve">
+    <value>This session is not an extension.</value>
+  </data>
+  <data name="Ez a kiterjesztés már elindításra került." xml:space="preserve">
+    <value>This extension has already been started.</value>
+  </data>
+  <data name="A kiterjesztéshez pontosan egy PDF szükséges." xml:space="preserve">
+    <value>Extension needs exactly one PDF.</value>
+  </data>
+  <data name="A kiterjesztendő PDF nem található." xml:space="preserve">
+    <value>The PDF to extend was not found.</value>
+  </data>
+  <data name="A feltöltött fájl nem található: {0}" xml:space="preserve">
+    <value>Uploaded file not found: {0}</value>
+  </data>
+  <data name="A köteg nem található a hitelesítő szolgáltatásban." xml:space="preserve">
+    <value>The batch was not found in the signing service.</value>
+  </data>
+  <data name="A köteg hitelesítése sikertelen." xml:space="preserve">
+    <value>Signing the batch failed.</value>
+  </data>
+  <data name="A feladat nem található a hitelesítő szolgáltatásban." xml:space="preserve">
+    <value>The job was not found in the signing service.</value>
+  </data>
+  <data name="A jóváhagyási lépés nem található." xml:space="preserve">
+    <value>The approval step was not found.</value>
+  </data>
+  <data name="Nincs megújítható távoli feladat." xml:space="preserve">
+    <value>There is no remote job to renew.</value>
+  </data>
+  <data name="A menet nem található." xml:space="preserve">
+    <value>Session not found.</value>
+  </data>
+  <data name="A záradék fájlneve érvénytelen." xml:space="preserve">
+    <value>Invalid clause file name.</value>
+  </data>
+  <data name="A kiterjesztés szintje B-T, B-LT vagy B-LTA lehet." xml:space="preserve">
+    <value>The extension level must be B-T, B-LT or B-LTA.</value>
+  </data>
+  <data name="Kész" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Aláírás alatt" xml:space="preserve">
+    <value>Signing</value>
+  </data>
+  <data name="Várakozik" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Sikeres próba! A helyi aláíró program és a tanúsítvány megfelelően működik." xml:space="preserve">
+    <value>Test passed! The local signing app and your certificate work.</value>
+  </data>
+  <data name="A próba sikertelen volt." xml:space="preserve">
+    <value>The test failed.</value>
+  </data>
+  <data name="Az aláírási link lejárt vagy nem elérhető. Kérjen új linket a „Link újrakérése” gombbal." xml:space="preserve">
+    <value>The signing link has expired or is unavailable. Get a new one with &quot;Request a new link&quot;.</value>
+  </data>
+  <data name="Az időbélyeg- vagy visszavonási szolgáltatás jelenleg késik. A hitelesítés a háttérben befejeződik, és az Előzmények menüpontban lesz letölthető." xml:space="preserve">
+    <value>The timestamp or revocation service is slow right now. Signing will finish in the background and the files will be downloadable under History.</value>
+  </data>
+  <data name="Személyes aláírás jóváhagyása:" xml:space="preserve">
+    <value>Personal signature approval:</value>
+  </data>
+  <data name="A helyi aláíró program &lt;strong&gt;{0} alkalommal&lt;/strong&gt; fog elindulni" xml:space="preserve">
+    <value>The local signing app will start &lt;strong&gt;{0} time(s)&lt;/strong&gt;</value>
+  </data>
+  <data name=" (PDF-ek egy kötegben, nem-PDF fájlok külön lépésben)" xml:space="preserve">
+    <value> (PDFs in one batch, non-PDF files in separate steps)</value>
+  </data>
+  <data name=". e-Szignó mTKSZ használata esetén a telefonján minden egyes dokumentumot / konténert külön jóvá kell hagynia." xml:space="preserve">
+    <value>. With e-Szignó mTKSZ, you approve each document or container separately on your phone.</value>
+  </data>
+  <data name="A(z) „{0}” mérete meghaladja a(z) {1} MB korlátot." xml:space="preserve">
+    <value>&quot;{0}&quot; exceeds the {1} MB limit.</value>
+  </data>
+  <data name="Feltöltés..." xml:space="preserve">
+    <value>Uploading...</value>
+  </data>
+  <data name="Sikertelen feltöltés: {0}" xml:space="preserve">
+    <value>Upload failed: {0}</value>
+  </data>
+  <data name="Hálózati hiba a(z) „{0}” feltöltése közben." xml:space="preserve">
+    <value>Network error while uploading &quot;{0}&quot;.</value>
+  </data>
+  <data name="Személyes aláírás (Próba)" xml:space="preserve">
+    <value>Personal signature (test)</value>
+  </data>
+  <data name="Fájl kiválasztása" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="Nincs fájl kiválasztva" xml:space="preserve">
+    <value>No file chosen</value>
+  </data>
+  <data name="dokumentumok" xml:space="preserve">
+    <value>documents</value>
+  </data>
+  <data name="hitelesitett" xml:space="preserve">
+    <value>signed</value>
+  </data>
+  <data name="kiterjesztett" xml:space="preserve">
+    <value>extended</value>
+  </data>
+  <data name="dokumentum" xml:space="preserve">
+    <value>document</value>
+  </data>
+  <data name="Váratlan hiba történt. A részletek a szerver naplójában vannak." xml:space="preserve">
+    <value>An unexpected error occurred. The details are in the server log.</value>
+  </data>
+  <data name="A hitelesítő szolgáltatás nem válaszolt időben." xml:space="preserve">
+    <value>The signing service did not respond in time.</value>
+  </data>
+  <data name="Nem indult el, mert egy korábbi lépés sikertelen volt." xml:space="preserve">
+    <value>Not started because an earlier step failed.</value>
+  </data>
+  <data name="A dokumentumok beküldése a hitelesítő szolgáltatásnak nem sikerült." xml:space="preserve">
+    <value>The documents could not be sent to the signing service.</value>
+  </data>
+  <data name="Ilyen nevű fájl már szerepel a listában: {0}" xml:space="preserve">
+    <value>A file with this name is already in the list: {0}</value>
+  </data>
+</root>
