@@ -11,7 +11,7 @@ It is one of three parts:
   digests with the user's own key.
 
 The design, the decisions behind it and screenshots are in the
-[project write-up](https://github.com/boldizsar-labs/signing-case-study).
+[project write-up](https://github.com/boldizsar-labs/signing-platform).
 
 This is a portfolio project. It has only been used with test certificates.
 
